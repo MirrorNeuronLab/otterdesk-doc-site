@@ -9,30 +9,30 @@ A batch co-worker performs bounded work and finishes. A live or service co-worke
 
 | Action | What it does |
 | --- | --- |
-| **Start now** | Starts configured work. For a batch co-worker, the first setup run can use a bounded quick-test scope with real models and skills. |
-| **Pause** | Pauses the current execution so it can be resumed. It does not automatically disable future schedules. |
-| **Resume** | Continues paused work rather than creating a new execution. |
-| **Stop**, when offered | Cancels the execution. This differs from a resumable pause. |
+| **Start now** | Starts a run using the saved setup. |
+| **Pause** | Pauses the current execution so it can be resumed. Future schedules are controlled in **Shifts**. |
+| **Resume** | Continues the paused execution with its original inputs. |
+| **Stop**, when offered | Cancels the execution. |
 | **Retry run** | Plans a new attempt of an eligible failed execution, preserving verified completed work. |
 | **Start new run** | Starts fresh work; use it when inputs or result-defining settings change. |
 
-From Chat, use the toolbar's play or pause control; hover for its label. Details also expose the available run action. Opening a co-worker does not start work. Completing initial Chat setup can.
+Use the run control in the Chat toolbar or the co-worker’s details. Hover over the control to see its action.
 
 ## Start and follow progress
 
-Check required setup, then select **Start now**. Keep the acceptance update separate from completion: preparation can continue after the command has been accepted. Follow the workspace progress panel or **View details → Status**.
+Check required setup, then select **Start now**. Follow preparation and active steps in the Chat **Run monitor** or **View details → Status**. Use **Show run progress** if the monitor is hidden. Work can continue after the command is accepted or the app loses its connection. Check the existing run's status when you reconnect.
 
-A live co-worker's startup can finish while its service continues running. A percentage or completed startup step does not mean that monitoring has ended.
+A live co-worker can keep running after its startup steps finish. Check its status and Dashboard to see when its service is ready.
 
 ## When the computer is busy
 
-A busy computer can accept a queued start. **Quick view** lists it separately from running work, with **Waiting for resources**, its destination, and available queue details.
+If **Resources are busy** appears, select **Queue run** to wait, **Review running work** to inspect the blocker, or **Cancel**. Open **Quick view** to find **Waiting for resources**, the destination computer, and any queue position.
 
 - **Cancel queued start** cancels only while it remains queued.
-- **Schedule a time** defers the same queued work; it does not reserve the computer in advance.
+- **Schedule a time** defers the same queued work until the selected time. The run still waits for capacity.
 - Paused work or cleanup can still hold resources. Check the blocker instead of repeatedly starting another run.
 
-The runtime owns admission and dispatch. A queue position is not an estimated start time. See [Resources](/docs/resources).
+The runtime starts queued work when eligible resources become available. See [Resources](/docs/resources).
 
 ## Retry a failed run
 
@@ -41,8 +41,8 @@ The runtime owns admission and dispatch. A queue position is not an estimated st
 3. Adjust only the settings explicitly offered by the recovery plan, if needed.
 4. Submit the reviewed retry once, then follow the accepted attempt.
 
-Retry needs a retained, verified checkpoint. If recovery is unavailable, read the reason before choosing **Start new run**. Resume is for paused work; retry is for failed work. New inputs require a fresh run.
+Retry needs a retained, verified checkpoint. If recovery is unavailable, read the reason before choosing **Start new run**.
 
 ## Interrupt safely
 
-If you need both current work and future automatic starts to stop, pause the run and pause its schedule separately. Inspect status after an interrupted connection: losing observation does not prove the runtime stopped, and retrying an effectful action can be different from checking its existing status.
+If you need both current work and future automatic starts to stop, pause the run and pause its schedule separately. After a connection interruption, inspect the status of the existing action before sending another command.

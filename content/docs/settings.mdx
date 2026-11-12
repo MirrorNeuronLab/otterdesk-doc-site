@@ -3,15 +3,15 @@ title: Settings and updates
 description: Find preferences, privacy, archived co-workers, runtime resources, and backup controls.
 ---
 
-Open **Settings** in the sidebar. Common choices appear first; infrequent controls are in expandable sections.
+Open **Settings** in the sidebar. Open the relevant section in **General** or choose another tab.
 
-<AppScreenshot src="/images/app/settings.png" alt="Settings General showing appearance and notification controls with additional settings below." caption="General contains appearance, notification, privacy, account, and backup controls." />
+<AppScreenshot src="/images/app/settings.png" alt="Settings General showing appearance and notification controls with additional settings below." caption="General contains appearance, notifications, Human input, privacy, and backup controls." />
 
 ## Settings sections
 
 | Tab | What to inspect |
 | --- | --- |
-| **General** | Appearance, desktop notifications, anonymous usage statistics, account credits, and expandable backup/restore and conversation-testing controls. |
+| **General** | Appearance, desktop notifications, Human input, privacy, credits, conversation testing, and backups. |
 | **Archived** | Archived co-workers, their history, restoration, and permanent deletion. |
 | **Resources** | This computer, connected computers, capacity, connection details, and runtime/API health. |
 | **Updates** | The available update preference controls. Desktop installation remains a separate action. |
@@ -20,7 +20,11 @@ Open **Settings** in the sidebar. Common choices appear first; infrequent contro
 
 Choose **Light**, **Dark**, or **Use system settings** for appearance. Under **System notifications**, **Show desktop notifications** controls native notifications. Your operating system's notification settings also apply.
 
-Notifications normally appear while OtterDesk is in the background; selecting one opens the relevant co-worker. Routine banners are suppressed while the app is focused. The current interface does not expose category, timing, or quiet-hours editors.
+Desktop notifications appear while OtterDesk is in the background. Selecting one opens the relevant co-worker.
+
+## Human input
+
+**Respond automatically with defaults** is off until you enable it. When on, OtterDesk uses a request's declared default after the saved delay while the app is open. The request shows a countdown and a **Keep reviewing** control. See [Use automatic defaults](/docs/approvals#use-automatic-defaults).
 
 ## Privacy
 
@@ -28,12 +32,12 @@ Under **Privacy**, turn **Share anonymous usage statistics** on or off. It is en
 
 ## Update OtterDesk
 
-Use a current package from the [OtterDesk website](https://otterdesk.app) to install a newer desktop release. The Updates page does not automatically install the desktop app. Update matching MirrorNeuron components when an error specifically requires a newer runtime capability.
+Install a newer desktop release from the [OtterDesk download page](https://otterdesk.app/download). Update matching MirrorNeuron components when an error specifically requires a newer runtime capability.
 
-Back up important work before a version change that affects local data compatibility. Unsupported older desktop data is not silently migrated or deleted; see [Troubleshooting](/docs/troubleshooting).
+Before a version change that affects local data compatibility, back up important work. See [Old desktop data is unsupported](/docs/troubleshooting#old-desktop-data-is-unsupported).
 
 ## Advanced, infrequent actions
 
-Use **Backup and restore** to transfer a saved runtime co-worker. **Test conversation** exercises the desktop conversation engine without a real co-worker's tools or durable history; it is not a test run of your hired co-worker. Runtime repair and diagnostics belong in Resources.
+Use **Backup and restore** to transfer a saved runtime co-worker. **Test conversation** exercises the desktop conversation model in a separate test session. Runtime repair and diagnostics belong in Resources.
 
-For mission-specific inputs, use the co-worker's **Configure** tab instead of app Settings.
+Use the co-worker's **Configure** tab for mission-specific inputs.

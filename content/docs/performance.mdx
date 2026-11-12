@@ -16,13 +16,13 @@ Select a card's measurements in My Team, or open the co-worker's **View details 
 | Running time | Recorded active execution time, distinct from elapsed wall-clock time or a schedule window. |
 | Tokens | Reported model token usage; missing or estimated usage is labeled. |
 | Total runs | The recorded executions included in the runtime's analysis. |
-| Successful / failed runs | Runtime outcomes, not a human assessment of the report's accuracy. |
-| Success rate | The reported proportion of successful work in the analysis; review coverage and exclusions before comparing. |
+| Successful / failed runs | Run outcomes recorded by the runtime. |
+| Success rate | The reported proportion of successful runs in the analysis. Review coverage and exclusions before comparing. |
 
-A co-worker with no recorded runs shows an empty state. Unavailable values remain unavailable. Partial history, estimates, and stale readings should stay explicit; a refresh error does not turn a previous reading into a current measurement.
+A co-worker with no recorded runs has no performance history to display. Check labels for estimates, partial history, or stale readings before comparing.
 
 ## Use the numbers to choose a next step
 
-If work is slower or fails more often, inspect the affected run's inputs, failure message, and resource assignment. Review the actual output before making a quality judgment. Do not treat the app header's cluster resource readings as this co-worker's exclusive usage.
+If work is slower or fails more often, inspect the affected run's inputs, failure message, and resource assignment. Review the output and its evidence before making a quality judgment. For active OCR and transcription throughput, open the [run’s processing measurements](/docs/documents-and-audio#measure-progress).
 
 See [Review work](/docs/review-work) for results and [Resources](/docs/resources) for capacity and queues.

@@ -5,17 +5,17 @@ description: Understand local data, secure credentials, optional usage reporting
 
 OtterDesk is local-first. Its desktop services own configuration, conversation history, credentials, and local storage. The runtime may execute work on trusted connected computers. Review each co-worker's declared sources and integrations before supplying real data.
 
-## Local does not mean always offline
+## When OtterDesk connects outside your computer
 
-Initial setup downloads runtime code, blueprints, and models. Account features, optional usage counters, Slack, external AI clients, configured models, and co-worker integrations can communicate with external services. A co-worker's catalog-declared data boundary and your configuration determine its actual access.
+Initial setup downloads runtime code, blueprints, and models. Account features, optional usage counters, Slack, external AI clients, and configured integrations can contact external services. The default desktop conversation model runs locally. A [configured external conversation model](/docs/startup-options#test-a-different-conversation-model) receives prompts and the context included with them.
 
-An **Air-gapped** badge is shown only when declared by the catalog. It is not a blanket guarantee for every role or every connection you enable.
+Check the role's **Trust profile** and your active connections before providing private data. The **Air-gapped** badge reflects the catalog declaration.
 
 ## Credentials
 
 Use dedicated secure fields for passwords, API tokens, and other secret answers. The main process uses Electron's OS-backed encryption for stored co-worker credentials. Secret values are not normal Chat messages or plaintext renderer settings.
 
-Do not paste secrets into Chat, notes, feedback, screenshots, or report inputs. A federation token, external connection code, and runtime owner token are different credentials; use each only in its intended connection or authorization form.
+Do not paste secrets into Chat, notes, feedback, screenshots, or report inputs. Use a runtime control token to connect a computer, a connection code to authorize an external AI client, and an owner API token for runtime administration.
 
 ## Anonymous usage statistics
 
@@ -27,12 +27,12 @@ Turn the setting off to stop reports, abort pending reporting, and discard unsen
 
 ## Connections and approvals
 
-Connect only computers and services you trust. External AI tool access can expose run controls and declared tools; revoke it in Integration when no longer needed. Slack routing has a separate, narrower reply path.
+Connect only computers and services you trust. External AI tool access can expose run controls and declared tools. Revoke it in **Integration** when it is no longer needed. Slack routing has a separate, narrower reply path.
 
-Read the exact review request before approving it. Review notes and declared choices apply to that request. Reports, evidence thumbnails, and discussion buttons do not themselves approve work or prove a conclusion is accurate.
+Read the exact review request and evidence before approving. If you enable automatic defaults, review the displayed countdown and use **Keep reviewing** when you need more time. See [Approvals and requested input](/docs/approvals).
 
 ## Logs, backups, and deletion
 
-Logs are local diagnostics and should avoid secrets and full user content. Still inspect any support material before sharing it. Backup ZIPs can include sensitive runtime data and configuration; keep them private.
+Logs are local diagnostics and should avoid secrets and full user content. Still inspect any support material before sharing it. Keep backup ZIPs private because they can include sensitive runtime data and configuration.
 
 Clearing Chat, forgetting an instruction, archiving a co-worker, and permanently deleting it are separate actions. Use [Memory and files](/docs/memory-and-files), [Backup and restore](/docs/backup-and-restore), and [Retire and delete](/docs/retire-and-delete) to choose the right boundary.

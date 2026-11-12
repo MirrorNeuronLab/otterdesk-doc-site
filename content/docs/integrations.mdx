@@ -8,20 +8,20 @@ For eligible co-workers, the **Integration** tab provides Slack connection and c
 ## Connect a channel
 
 1. Open the co-worker's **View details → Integration** tab.
-2. Use the Slack connection controls to connect a workspace when needed.
-3. Create a channel or choose an existing channel using the available route controls.
-4. Save the route and inspect the resulting workspace/channel mapping.
+2. Under **Slack**, select **Enable**. Use **Show setup details** for the Slack app's Socket Mode, scopes, and event requirements. Enter its bot and app-level tokens in the wizard, then choose **Connect OtterDesk to Slack**.
+3. Choose **Create new → Create and route** or **Use existing → Map selected**. You can also map a channel by ID.
+4. Check **Workspace routes** for the mapping and **Listening** for the connection state.
 
-Keep channels limited to material appropriate for the co-worker's mission. Connecting a channel sends its routed messages to that co-worker; review access with the workspace owner when necessary.
+Keep channels limited to material appropriate for the co-worker's mission. OtterDesk sends routed channel messages to the co-worker. Review access with the workspace owner when needed.
 
 ## What Slack replies do
 
-Slack is a separate reply surface with narrower authority than desktop Chat. It does not provide the desktop's run-start confirmations, lifecycle tools, or configuration proposals. Use OtterDesk to start or pause work, change settings, and handle formal reviews.
+Use Slack for replies. Start and pause work, change settings, and handle formal reviews in OtterDesk.
 
-If replies are unavailable, check the route, connected workspace, and the co-worker's response readiness. Do not infer that a Slack message started work.
+If replies are unavailable, check the route, listener status, and the co-worker's response readiness.
 
 ## Change or remove a route
 
-Review routes when a role changes. Remove a mapping when the co-worker should no longer receive that channel's messages. Disconnect unused workspace access through the integration controls.
+Use **Update** to change the route or **Remove** to remove its mapping. Use **Pause** to suspend the Slack listener or **Disconnect** when the workspace connection is no longer needed.
 
 For a client that needs direct co-worker tools, see [Connect an external AI tool](/docs/external-ai). That connection grants different capabilities and requires separate authorization.

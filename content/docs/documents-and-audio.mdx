@@ -1,0 +1,29 @@
+---
+title: Read documents and transcribe audio
+description: Run the OCR or Transcription worker, read measured processing progress, and review published results.
+---
+
+**OCR worker** extracts text from PDFs, images, and supported Office files. **Transcription worker** writes Markdown transcripts for WAV, FLAC, MP3, OGG, and M4A recordings. Both can read supported files in subfolders.
+
+## Set up a batch
+
+1. In **Hire a co-worker**, search for **OCR worker** or **Transcription worker** and open **View details**. Check **Requirements** for a compatible Linux NVIDIA execution computer. The OCR blueprint requires at least 48 GiB of GPU memory. The current transcription blueprint requires a Blackwell GPU with at least 96 GiB.
+2. Open the new co-worker's Chat and follow setup. For your own data, choose **Source folder** for OCR or **Audio folder** for transcription. For OCR, review the **Text grouping** setting for paragraph, sentence, or word output.
+3. Check the **Output folder** and complete the required answers to start. For a later batch, save new inputs in **Configure**, then use the run control.
+
+## Measure progress
+
+Open the **Run monitor** in Chat or inspect the active step under **View details → Status**. The step can show the model download or load before processing begins. During work, **Measuring speed…** appears until the first reading is ready.
+
+- OCR reports pages processed and average pages per second. It updates after each completed document.
+- Transcription reports audio duration processed and average audio seconds per second. It updates after each completed audio chunk.
+
+The averages include model preparation and request overhead. They count completed work and show the total when known. If readings are missing, check that the worker and API have the matching runtime support and that the co-worker has been prepared with the updated blueprint.
+
+## Review the output
+
+For OCR, use **Full report** when available to compare original pages with extracted text. Select a page or region, review the file list for failed or skipped inputs, and use the per-document downloads for text or JSON.
+
+For transcription, review the saved Markdown. When the interactive report is available, open **Full report**, choose a recording, and select **Play**. Select a word or use the timeline to seek. **Follow** controls whether the transcript scrolls with playback. Speaker labels are anonymous and can change between sections. Check important wording against the audio. If the report is unavailable, look for the Markdown transcripts in **Output folder**.
+
+Keep the full run folder together to preserve report links and local assets. See [Review work and evidence](/docs/review-work).

@@ -9,6 +9,8 @@ const appRoot = path.resolve(process.argv[2] || path.join(__dirname, '../../otte
 const siteRoot = path.resolve(__dirname, '..');
 const requireApp = createRequire(path.join(appRoot, 'package.json'));
 const { _electron: electron, expect } = requireApp('@playwright/test');
+const demoBlueprint = 'finance_portfolio_crash_stress_lab';
+const demoAnswer = 'AAPL, MSFT, NVDA';
 
 async function main() {
   await fs.access(path.join(appRoot, 'dist/index.html'));
@@ -21,6 +23,7 @@ async function main() {
     await fs.cp(path.join(appRoot, 'mockup'), mockDir, { recursive: true });
     await fs.mkdir(blueprintDir);
     await fs.writeFile(path.join(blueprintDir, 'index.json'), '[]');
+    await fs.mkdir(path.join(blueprintDir, demoBlueprint));
     await fs.mkdir(output, { recursive: true });
 
     // Make the app's existing sample catalog useful for instructional screenshots.
@@ -37,9 +40,26 @@ async function main() {
     }
     await fs.writeFile(catalogFile, JSON.stringify(catalog));
 
-    // Sample history exercises the real Performance UI; values are explicitly demo data.
+    // Provide a deterministic guided setup answer and sample Performance history.
     const fixturePath = path.join(profile, 'documentation-fixture.cjs');
     await fs.writeFile(fixturePath, `
+      const assistants = require(${JSON.stringify(path.join(appRoot, 'src/main/services/conversation-assistant.js'))});
+      const createAssistant = assistants.createMockConversationAssistantService;
+      assistants.createMockConversationAssistantService = (...args) => {
+        const service = createAssistant(...args);
+        return { ...service, async setup(input) {
+          if (input.workerId === ${JSON.stringify(demoBlueprint)} &&
+              input.context.pendingQuestion?.key === 'portfolio_symbols' &&
+              input.message === ${JSON.stringify(demoAnswer)}) {
+            return {
+              text: 'I’ll use those symbols for the sample run.',
+              safeMessage: input.message,
+              values: { portfolio_symbols: input.message }
+            };
+          }
+          return service.setup(input);
+        }};
+      };
       const mocks = require(${JSON.stringify(path.join(appRoot, 'mockup/worker-blueprints.js'))});
       const create = mocks.createMockWorkerBlueprintService;
       mocks.createMockWorkerBlueprintService = (options) => {
@@ -72,7 +92,6 @@ async function main() {
     app = await electron.launch({
       args: [
         '-r', path.join(appRoot, 'test/e2e/fixtures/disconnected-network.cjs'),
-        '-r', path.join(appRoot, 'test/e2e/fixtures/isolated-credentials.cjs'),
         '-r', fixturePath,
         '.',
       ],
@@ -86,7 +105,7 @@ async function main() {
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1440, 960));
     const shot = async (name) => {
       await page.evaluate(() => document.fonts.ready);
-      await page.screenshot({ path: path.join(output, `${name}.png`), animations: 'disabled' });
+      await page.screenshot({ path: path.join(output, `${name}.png`), animations: 'disabled', scale: 'css' });
       console.log(`Captured ${name}.png`);
     };
     const dismissHireNotice = async () => {
@@ -103,13 +122,13 @@ async function main() {
     const openChat = page.getByRole('button', { name: 'Open conversation with Portfolio Crash Stress Lab', exact: true });
     await expect(openChat).toBeVisible({ timeout: 20000 });
     await openChat.click();
-    const answer = page.getByRole('textbox', { name: 'Answer Portfolio Symbols', exact: true });
+    const answer = page.getByPlaceholder('Reply to the setup question…', { exact: true });
     await expect(answer).toBeVisible();
     await dismissHireNotice();
-    await answer.fill('AAPL, MSFT, NVDA');
+    await answer.fill(demoAnswer);
     await shot('chat-setup');
-    await page.getByRole('button', { name: 'Use this answer', exact: true }).click();
-    await expect(page.getByText('Your co-worker has started.', { exact: true })).toBeVisible({ timeout: 20000 });
+    await answer.press('Enter');
+    await expect(page.getByRole('button', { name: 'Pause Portfolio Crash Stress Lab', exact: true })).toBeVisible({ timeout: 20000 });
     await page.getByRole('button', { name: 'View details for Portfolio Crash Stress Lab', exact: true }).click();
     await page.getByRole('tab', { name: 'Status', exact: true }).click();
     await expect(page.getByText('Intake evidence', { exact: true }).first()).toBeVisible();
@@ -126,7 +145,7 @@ async function main() {
     await openChat.click();
     await page.getByRole('textbox', { name: 'Ask this co-worker', exact: true }).fill('What are you responsible for?');
     await page.getByRole('button', { name: 'Send message to Portfolio Crash Stress Lab', exact: true }).click();
-    await expect(page.getByRole('log', { name: 'Conversation messages', exact: true }).getByText(/I’m focused on the current run\. Please ask me again when this run finishes\.|This is sample data\. A deterministic mock result is ready for review\./)).toBeVisible({ timeout: 20000 });
+    await expect(page.getByRole('log', { name: 'Conversation messages', exact: true }).getByText(/What I can confirm|A deterministic mock result is ready for review/)).toBeVisible({ timeout: 20000 });
     await shot('chat');
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
     await page.getByRole('radio', { name: 'Light', exact: true }).click();

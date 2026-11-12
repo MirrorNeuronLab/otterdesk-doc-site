@@ -36,7 +36,7 @@ Keep instructions specific to the current app. Use sentence case and the product
 
 ## Keep the guide aligned with the desktop app
 
-The sibling `otterdesk-desktop-app` checkout is the owning source. Review its `SPEC.md`, `README.md`, and relevant renderer components and E2E tests before changing instructions. Current desktop behavior takes precedence over historical guide wording.
+Use the sibling `otterdesk-desktop-app` checkout for desktop behavior. Review its `SPEC.md`, `README.md`, and relevant renderer components and E2E tests before changing instructions. For co-worker examples, verify catalog membership in `otterdesk-blueprints/index.json` and check the role’s manifest, setup, and output documentation.
 
 | Guide area | Owning desktop sources |
 | --- | --- |
@@ -47,11 +47,13 @@ The sibling `otterdesk-desktop-app` checkout is the owning source. Review its `S
 | Reports and evidence | conversation report/media components, `test/e2e/conversation-report.spec.ts`, report-specific tests |
 | Performance and collaboration | `features/workers/performance/`, `features/collaboration/`, corresponding E2E tests |
 | Settings, privacy, backups | `features/system/components/settings/`, `test/e2e/usage-settings.spec.ts`, `job-backups.spec.ts` |
-| Runtime/models, account, credentials | main-process services/repositories and the desktop specification |
+| Client mode and computer connections | `src/main/services/mirror-neuron-runtime/`, `test/e2e/client-mode.spec.ts`, `test/e2e/node-connection.spec.ts` |
+| Workflow progress and automatic input | `test/e2e/processing-speed.spec.ts`, `test/e2e/automatic-response.spec.ts` |
+| Runtime/models, account, credentials | Main-process services, repositories, and the desktop specification |
 
 Renderer paths in this table are relative to `src/renderer/src/` unless they begin with `src/` or `test/`. Check main-process behavior when visible copy alone does not prove a setting works. Do not document placeholder preferences as completed native integrations.
 
-When renaming a guide, add its old slug to `legacy-routes.mjs`; keep current internal links canonical. Do not restore the removed team-wide Shifts page, Test now/Pause test actions, or persisted Quick testing settings. The current setup flow can start work after the final required Chat answer; Configure remains save-only.
+When renaming a guide, add its old slug to `lib/legacy-routes.mjs` and update internal links to the new URL. Use the co-worker’s Shifts tab for schedules. In Chat, requests appear above the message field. The final required first-time setup answer can start work. Configure saves settings for the next run.
 
 ## Refresh screenshots
 
@@ -69,14 +71,13 @@ Then run from this repository, passing the desktop checkout explicitly if it is 
 npm run screenshots -- ../otterdesk-desktop-app
 ```
 
-The capture script uses Playwright/Electron already declared by the desktop app. It needs a GUI-capable host. It launches the actual app at 1440 × 960 with:
+The capture script uses Playwright/Electron already declared by the desktop app. It needs a GUI-capable host. It launches the app at 1440 × 960 using the following fixtures.
 
-- a temporary user-data profile, blueprint folder, logs, and copied JSON fixtures;
-- `OTTERDESK_MOCK_DATA=1`, no real runtime/API/CLI calls, and the desktop E2E guards for network and legacy credentials;
-- sample catalog descriptions and a small deterministic performance-history fixture;
-- no live services, personal documents, or real passwords/tokens.
+- A temporary user-data profile, blueprint folder, logs, and copied JSON fixtures.
+- `OTTERDESK_MOCK_DATA=1` and the desktop E2E guard for external fetches.
+- Sample catalog descriptions, a deterministic setup answer, and sample performance history.
 
-It captures catalog, guided setup, Chat, Configure, Status, Shifts, My Team, General, Backup and restore, and Resources. Screenshots retain the app's native controls; they are not generated mockups. Captions explicitly identify demonstration data. `public/images/app/capture.json` records the desktop commit/version, platform, window size, and capture time. Check the desktop working tree too: a commit hash alone does not describe uncommitted source changes.
+It captures catalog, guided setup, Chat, Configure, Status, Shifts, My Team, General, Backup and restore, and Resources. Screenshots show the app’s native controls. Captions explicitly identify demonstration data. `public/images/app/capture.json` records the desktop commit/version, platform, window size, and capture time. Check the desktop working tree too: a commit hash alone does not describe uncommitted source changes.
 
 Inspect every regenerated image. Confirm useful controls are visible, no loading placeholders obscure the instruction, no private information appears, and the guide's text still matches. The script cleans up its temporary profile and never modifies the desktop source or personal app data. Build outputs and dependency folders remain ignored.
 

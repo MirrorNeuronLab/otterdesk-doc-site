@@ -1,72 +1,70 @@
 ---
 title: Troubleshooting
-description: Resolve startup, setup, conversation, schedule, queue, backup, and local-data problems.
+description: Resolve startup, client connection, Chat, run, schedule, backup, and local-data problems.
 ---
 
-Start with the exact message shown by OtterDesk. Identify whether the issue concerns desktop startup, runtime readiness, co-worker setup, a particular run, or an account action before retrying.
+Start with the exact message shown by OtterDesk. Use the relevant check below before retrying.
 
 ## Startup says “Couldn't get ready”
 
-Choose **Open install console**. If Docker is required, install or start it and wait until it is ready. Confirm network access for the hosted installer and model downloads. Resolve the reported failure, then select **Try again**. See [Runtime and models](/docs/runtime-and-models).
+For local execution, choose **Open install console**. Confirm network access for setup. Install or start Docker if prompted, resolve the reported issue, then select **Try again**.
 
-## A co-worker cannot be hired
-
-Read its **Requirements** and the hiring error. Check **Settings → Resources** for a healthy computer that meets the specific GPU, memory, and platform requirement. Combined cluster memory is not a substitute for one suitable GPU. Resolve runtime/catalog or account errors separately.
-
-## Setup does not start work
-
-Open Chat and check **Respond** for the current required answer. Defaults must be confirmed, and credentials must be entered through their secure controls. A final required Chat answer can start work; **Save changes** in Configure only saves it. For an already configured co-worker, use **Start now**.
-
-## A start is waiting for resources
-
-Open **Quick view**. Read the destination, blocker, and queue position. Paused work and unfinished cleanup can still reserve the computer. Cancel a queued start or schedule it later using the available controls; repeated start clicks do not create capacity.
-
-## Chat is preparing, unavailable, or has limited context
-
-Check **Core status** for **Convo model** and **Default model** separately. Keep the app open during downloads, check disk space and connectivity, and use **Try again** after a failure. Existing history and setup controls remain available.
-
-A ready conversation model does not guarantee live co-worker knowledge access. Use Status for current facts when Chat says context is limited. While work is active, ask again after completion if the reply requests it; do not assume a follow-up is queued.
-
-## A decision appears stuck
-
-Select **Respond** and the correct pending request. Check whether it expired, was already handled, or needs an explicit form submission. Review the failure message before retrying. For rule reviews, save or discard open edits before approval.
-
-## A run failed
-
-Read the reported cause and available evidence in Status or Logs. Use **Retry run** only after reviewing its recovery plan. If the failure changed your inputs or result-defining settings, use **Start new run** instead. See [Run controls and recovery](/docs/run-and-pause).
-
-## A schedule did not run
-
-Open that co-worker's **View details → Shifts**. Check that the schedule is enabled, inspect its next occurrence and time zone, and read any schedule error. Confirm runtime readiness and that the destination is awake. Check Quick view for queued work. Pausing a current run is different from pausing automatic starts.
-
-## A Web UI stays in loading or shows an error
-
-Use the workspace's retry action after checking runtime and service readiness. Web UI loading is bounded, so a failed view can show an error while the co-worker continues running. Inspect Status before starting another run. A cross-computer UI may require matching runtime components.
+On Windows, open Ubuntu to finish initialization and run `wsl --list --verbose` in PowerShell to verify Ubuntu uses WSL 2. Then retry client setup in OtterDesk. See [Install OtterDesk](/docs/installation#windows-setup).
 
 ## Another computer will not connect
 
-Confirm both runtimes are running and the computers can reach each other. Use the host and current federation token from the other computer's `mn runtime start` output. The runtime must confirm the reciprocal connection; check the reported error rather than assuming the node was added.
+Confirm that the execution computer is reachable and its runtime is running. Use the host, port, and current runtime control token from `mn runtime start`. If a network change exposes a runtime identity error, repair the original runtime configuration before retrying. See [Connect another computer](/docs/connect-computers).
+
+## A co-worker cannot be hired
+
+In **Client mode**, confirm an execution computer appears in the header and **Settings → Resources**. The catalog can be browsed before that connection is ready. Check the role's **Requirements** and the reported error for the CPU, GPU, memory, or platform the execution computer needs.
+
+## Setup does not start work
+
+Look for the current question above the Chat message field. Use **Show request** if it is collapsed. Confirm required defaults or enter the missing value. Use dedicated fields for credentials. In **Configure**, **Save changes** saves the inputs. Use the run control to start that saved setup.
+
+## A start is waiting for resources
+
+Open **Quick view** and read the destination, blocker, and queue position. Paused runs and cleanup can still reserve resources. Use **Cancel queued start** or **Schedule a time** if your plans change. See [Resources](/docs/resources).
+
+## Chat is preparing, unavailable, or has limited context
+
+Open **Core status** to check **Convo model** and **Default model**. Verify disk space and connectivity during setup. Use **Try again** after resolving a model error. If Chat has limited work context, check Status and the run's evidence for current facts.
+
+If a connection drops during an accepted request, check the existing run or action receipt after reconnecting. For a pending monitoring change, use **Check status** in Chat. A runtime capability error can require an update on the execution computer as well as the local API.
+
+## A decision appears stuck
+
+Open the matching request above the message field. Check whether it expired, was already handled, or needs a form submission. For a rule review, save or discard edits before approving. If a default countdown is active and you need more time, select **Keep reviewing**.
+
+## A run failed
+
+Read the reported cause and available evidence in **Status** or **Logs**. If **Retry run** is available, review the recovery plan before submitting it. Choose **Start new run** when you change inputs or settings that affect the result. See [Run controls and recovery](/docs/run-and-pause).
+
+## A schedule did not run
+
+Open **View details → Shifts**. Check whether the schedule is enabled, its next occurrence and time zone, and any error. Verify the execution computer is awake and ready. Check **Quick view** for work waiting for resources.
+
+## A Dashboard is loading or shows an error
+
+Check **Status** for service readiness. During reconnects and phase changes, an open Dashboard can keep its previous page while it checks for the live page. If an error appears after the wait, choose **Try again** to check access again. The co-worker can continue running. For a remote Dashboard, check that both sides have compatible runtime components.
 
 ## Backup or restore is unavailable
 
-Check that the co-worker has a saved runtime job, pause active work, and confirm sufficient disk space. The destination needs compatible runtime, Python, Docker, Model Runner, platform, and hardware. An `mn.backup.v3` error requires matching runtime components. A ZIP does not bypass hardware requirements.
+Check that the co-worker has a saved runtime job, pause active work, and confirm disk space. The destination needs compatible runtime, Python, Docker, Model Runner, platform, and hardware. If the error mentions `mn.backup.v3`, update the matching runtime components. See [Backup and restore](/docs/backup-and-restore).
 
 ## An action requires an account or credits
 
-Sign in through the app's account dialog, then retry the original action. Refresh the balance in Settings. Distinguish insufficient credits from an unavailable account service. Free local work remains available when already prepared.
+Sign in through the app's account dialog, then retry the original action. Refresh your balance in Settings and read the reported account or credit error. See [Account and credits](/docs/account-and-credits).
 
 ## Old desktop data is unsupported
 
-`ERR_UNSUPPORTED_LOCAL_DATA` means the current app cannot read the stored schema. The files remain untouched. Back them up before choosing a fresh start. The current desktop accepts co-worker registry schema v5 and conversation schema v7; retired local-model and test-substitution preferences are not migrated.
+`ERR_UNSUPPORTED_LOCAL_DATA` means OtterDesk cannot read the stored data. The files remain in place. Back them up before choosing a fresh start. Current formats include registry v5, conversation v7, desktop database v3, and encrypted credentials v1.
 
-For a source checkout, the explicit desktop-only reset is:
+**Desktop reset deletes local app data.** Quit OtterDesk before using it. Reset removes saved sessions, preferences, current encrypted credentials, Chat history, browser storage, logs, and downloaded conversation assets. The anonymous-usage preference is preserved. MirrorNeuron jobs, source documents, and external output folders stay in their own locations.
 
-```bash
-npm start -- --reset
-```
-
-Quit OtterDesk first. **Reset deletes desktop-owned local state**, including account sessions, preferences, local credentials, history, browser storage, logs, and downloaded conversation assets. The anonymous-usage opt-out is preserved. It does not reset MirrorNeuron jobs, erase user documents, or remove external output folders. Runtime reset is a separate installer operation. Do not use reset as a first response to an ordinary network or model failure.
+From a source checkout, launch with `npm start -- --reset`. For the installed macOS app, use `open -a /Applications/otterdesk.app --args --reset`. MirrorNeuron reset is a separate installer operation.
 
 ## Get help
 
-Use **Help** in the sidebar to return to this guide. For a support report, record the app/runtime versions, operating system and architecture, co-worker name, action, visible status, exact safe error, and whether it repeats. Include only relevant, inspected log excerpts or screenshots. Remove tokens, credentials, private document content, and personal paths before sharing.
+Use **Help** in the sidebar to open this guide. For a support report, record the app and runtime versions, operating system, co-worker name, action, status, and exact error. Review screenshots or log excerpts and remove private data before sharing.

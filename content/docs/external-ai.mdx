@@ -9,22 +9,22 @@ A supported external AI client can connect to a co-worker through MCP. This can 
 
 1. Open **View details → Integration**.
 2. Under **MCP**, enable **Allow external AI tools**.
-3. Review the server URL. Use **Connection settings** if the client needs a reachable address.
-4. Copy the URL and, separately, the private connection code.
+3. Review the server URL. For a reachable HTTPS address, open **Connection settings**, enter the full **Reachable MCP URL** with the same co-worker path, and select **Reconnect MCP**.
+4. Use **Copy URL** and **Copy connection code** to copy them separately.
 
-The runtime must have owner API authentication configured. If the panel says **Configure MN_API_TOKEN**, resolve that runtime prerequisite before retrying. The owner token is different from the connection code and must not be entered into Chat or a client connection form intended for the code.
+The runtime needs owner API authentication. If the panel says **Configure MN_API_TOKEN**, set the private owner token on the runtime and restart its API with `mn runtime restart-sidecars --api`. Make the same token available to OtterDesk through `MN_HOME/api.token` or `OTTERDESK_MIRROR_NEURON_API_TOKEN`, then select **Try again**. Use the separate connection code in the client authorization form.
 
 ## Authorize your client
 
 Use the client's supported MCP setup and browser OAuth flow. Paste the private connection code only into the authorization form. A remote client cannot reach a localhost address on your computer without an appropriate secure tunnel or reachable HTTPS endpoint.
 
-For clients supported by the app's **Copy setup prompt**, copy that secret-free prompt and follow its instructions. Keep the separate connection code out of the prompt. The client should preserve unrelated connections and verify the co-worker's manual and current run status with actual tool calls before claiming readiness.
+For clients that can configure MCP from a setup prompt, use **Copy setup prompt** and follow the client’s setup flow. Enter the separate connection code in the browser authorization form.
 
-A pasted URL alone does not register or authorize a client. If the client needs a restart or new conversation to load tools, complete that step before requesting work.
+If the client needs a restart or new conversation to load tools, complete that step before requesting work.
 
 ## Verify scope and revoke access
 
-Begin with a read-only check of the user manual and run status. Confirm it refers to the intended co-worker. A successful connection is not permission to start arbitrary work.
+Begin with a read-only check of the user manual and run status. Confirm the result refers to the intended co-worker.
 
 Disable **Allow external AI tools** to revoke external connections. Desktop Chat and GUI controls remain available. Reconnecting with changed connection settings rotates the code and revokes earlier connections.
 

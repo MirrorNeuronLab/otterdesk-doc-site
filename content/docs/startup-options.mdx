@@ -1,0 +1,55 @@
+---
+title: Advanced startup options
+description: Launch with a custom blueprint catalog or test a different desktop conversation model.
+---
+
+Quit OtterDesk before launching it with a startup option. From a source checkout, pass arguments after `npm start --`. You can pass catalog options to the installed executable too.
+
+## Use a custom blueprint catalog
+
+| Active catalog source | Startup option |
+| --- | --- |
+| GitHub | `--blueprint-repo <git-url>` changes the Git repository. |
+| Local | `--blueprint-folder <path>` points to a folder containing `index.json`. |
+
+The options change the location for the active source. Installed builds use GitHub mode by default. For local catalog development, select local mode with `MN_BLUEPRINT_SOURCE=local`. Git catalogs need Git on the computer that reads them.
+
+For a source checkout, run the command with your local catalog path.
+
+```bash
+MN_BLUEPRINT_SOURCE=local npm start -- --blueprint-folder "/path/to/my blueprints"
+```
+
+For the installed macOS app, pass the Git repository to OtterDesk.
+
+```bash
+open -a /Applications/otterdesk.app --args --blueprint-repo https://github.com/example/blueprints
+```
+
+Both options also accept `--option=value`. OtterDesk reloads the catalog through MirrorNeuron and applies the selected location to shared runtime configuration. In client mode, the execution computer's catalog governs hiring and validation.
+
+## Test a different conversation model
+
+From a source checkout, run `npm start -- --llm-file "/path/to/model.json"`. Use MirrorNeuron's provider JSON format with one provider, one model that supports tool calling, and an OpenAI-compatible HTTP(S) `options.baseURL`. If the provider needs a key, set it in the environment variable named by `options.apiKeyEnv`. Keep the key out of the JSON file.
+
+Here is a model file you can adapt with your provider’s URL and model ID.
+
+```json
+{
+  "provider": {
+    "compatible": {
+      "options": {
+        "baseURL": "https://models.example.com/v1",
+        "apiKeyEnv": "MY_MODEL_API_KEY"
+      },
+      "models": {
+        "model-id": { "tools": true }
+      }
+    }
+  }
+}
+```
+
+The override applies for the session to Chat, setup guidance, schedule and instruction drafts, and **Test conversation**. The provider receives prompts and the context included with them. Blueprint work and runtime knowledge retrieval keep their own model settings. This override requires a regular app session with mock data mode disabled.
+
+For an explicit desktop reset, see [Troubleshooting](/docs/troubleshooting#old-desktop-data-is-unsupported).

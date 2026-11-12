@@ -1,45 +1,42 @@
 ---
 title: Chat with a co-worker
-description: Use contextual Chat for questions, setup, requested input, and supervised run controls.
+description: Ask about work, respond to requests, review evidence, and control the selected co-worker.
 ---
 
-Select a co-worker in the sidebar or its card header in My Team. Chat belongs to that hired co-worker, with its saved history and available work context.
+Select a co-worker in the sidebar or open it from My Team. Each hire has its own Chat, with saved messages, evidence, and decision receipts.
 
-## Message and Respond
+## Write a message or answer a request
 
-The bottom input area has two purposes:
+Use the message field at the bottom to ask a question. **Enter** sends and **Shift+Enter** adds a line break. Suggested inputs fill a draft you can edit before sending.
 
-| Mode | Use it for |
-| --- | --- |
-| **Message** | Ask a question or write a normal follow-up. Enter sends; Shift+Enter inserts a line break. |
-| **Respond** | Answer the selected setup question, approval, choice, rule review, or other requested action. |
+Setup questions, approvals, and other requests appear directly above the message field. Use **Previous request** and **Next request** if several are pending. **Hide request** makes room for a message while keeping the request open. Use **Show request** to return to it. Chat keeps the message draft and response draft separately during the app session.
 
-A single choice or setup input source submits when selected. Text responses, multi-field forms, and multiple selections keep an explicit submit action. Optional notes and less-used controls may be collapsed. If several requests are pending, select the one you intend to answer.
+A single choice or input source can submit on selection. Text answers, forms, and multiple selections have a submit action. Use dedicated controls for files, folders, and credentials. See [Approvals and requested input](/docs/approvals).
 
-Drafts for different input modes are kept separately for the app session. Selecting a suggested prompt fills a draft; it does not send it. Credentials use dedicated secure controls.
+<AppScreenshot src="/images/app/chat.png" alt="A sample co-worker conversation showing its toolbar and the message field at the bottom." caption="Use the toolbar to open details or the workspace. The message field stays at the bottom." />
 
-<AppScreenshot src="/images/app/chat.png" alt="A sample co-worker conversation with its toolbar and message composer." caption="Chat keeps questions, updates, and decision receipts together. Use the toolbar for details and the workspace panel." />
+## Ask about work in progress
 
-## Ask a focused question
+Try “What are you working on?” or “Which evidence supports this result?” You can ask while work is active. When verified work context is available, Chat can read it and cite available evidence. If Chat says its context is limited, use **Status** and the run's evidence to check current facts.
 
-Try “What are you responsible for?”, “Which evidence supports this result?”, or “What are the limitations of this report?” A co-worker with verified knowledge access can use its available work context. Desktop guidance can also be available before that connection is ready.
+Use **Stop response** to cancel a read-only reply or stop waiting for a command’s result. If you stopped waiting for a command that may already have been accepted, check its status before sending it again.
 
-Read the readiness message. Guidance with limited work context cannot verify current work. While a run is busy, ordinary questions can receive a short request to ask again after the run finishes; do not assume the question was queued for an automatic answer.
+## Start, pause, or resume work
 
-## Start and pause through Chat
+An explicit request to start or resume asks for confirmation. Select its confirmation button, or reply with a clear affirmative immediately after the request for confirmation. Confirmations expire after five minutes. An explicit pause or hold leaves work resumable. A stop request cancels the execution.
 
-An explicit Chat request to start or resume opens a confirmation for the selected co-worker. Confirm it or give a concise affirmative while it is valid; confirmations expire after five minutes. Pause requests use the current co-worker's run controls directly.
+First-time setup can start work after the final required answer. See [Setup](/docs/setup) and [Run controls and recovery](/docs/run-and-pause).
 
-Initial guided setup has its own save-and-start flow. See [Setup](/docs/setup) for the final-answer behavior, and [Run controls](/docs/run-and-pause) for later starts and recovery.
+## Change a live monitoring goal
 
-## Find history and inspect reports
+For a supported running CCTV co-worker, use **Change monitoring goal** to apply a condition from now on or restore the saved goal. If a message could mean either a new goal or a question about the past, Chat offers **Watch from now** and **Search saved footage**. If the change is still unconfirmed, use **Check status** to check the same request. Review a new observation to see what the co-worker has analyzed under the applied goal.
 
-Use **Search conversation** to find messages. Matching report details and folded observations can open so the result is visible. Copying a co-worker message preserves its saved content; transient live activity is not a saved message.
+## Get help with a task
 
-Reports can offer **Discuss findings**, **Discuss next step**, or similar actions. These prepare a follow-up draft. Review and send it yourself. Discussion and opening a report do not approve runtime work.
+If Chat offers setup, recovery, or schedule help, accept it to open the guided task. Review the proposed changes before submitting them. **Dismiss** hides future unsolicited help for this co-worker. You can still ask for help in Chat.
 
-## Help, memory, and clearing Chat
+## Find earlier messages
 
-The co-worker may offer help with setup, failures, results, or schedules. Accepting help begins the guided task; saving a schedule or retrying a failed run still requires its explicit review action. **Dismiss**, **Cancel**, or **Done** stops further unsolicited suggestions for that hire; you can ask for help later.
+Use **Search conversation**. Press **Enter** or **Shift+Enter** to move through results and **Escape** to close search. Search can reveal matching details in a collapsed report. Chat keeps your place while you read earlier messages. The latest-message control shows how many updates arrived while you were away from the end.
 
-Use **Memory** in the workspace panel for supported saved instructions. **Clear chat** asks for confirmation and clears conversation history; it does not restart setup or erase runtime work, configuration, and domain knowledge. See [Memory and files](/docs/memory-and-files).
+Report actions such as **Discuss findings** prepare a follow-up draft. Review and send it when ready. To manage saved instructions or browse files, see [Memory and files](/docs/memory-and-files).
