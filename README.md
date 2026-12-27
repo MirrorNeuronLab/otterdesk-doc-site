@@ -90,3 +90,7 @@ Inspect every regenerated image. Confirm useful controls are visible, no loading
 ## Publishing
 
 This repository produces the documentation site; publishing is a separate deployment step. A local build or screenshot refresh does not publish changes.
+
+## Note
+
+Public use.
