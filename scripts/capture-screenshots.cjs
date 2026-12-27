@@ -23,13 +23,14 @@ async function main() {
     await fs.cp(path.join(appRoot, 'mockup'), mockDir, { recursive: true });
     await fs.mkdir(blueprintDir);
     await fs.writeFile(path.join(blueprintDir, 'index.json'), '[]');
-    await fs.mkdir(path.join(blueprintDir, demoBlueprint));
     await fs.mkdir(output, { recursive: true });
 
     // Make the app's existing sample catalog useful for instructional screenshots.
     const catalogFile = path.join(mockDir, 'blueprints.json');
     const catalog = JSON.parse(await fs.readFile(catalogFile, 'utf8'));
     for (const blueprint of catalog.blueprints) {
+      // Setup in Chat reads the package folder, which mock mode keeps beside its fixtures.
+      await fs.mkdir(path.join(mockDir, blueprint.path || blueprint.id), { recursive: true });
       blueprint.description = blueprint.summary;
       blueprint.product = {
         agent_role: blueprint.tagline,
@@ -100,7 +101,7 @@ async function main() {
       timeout: 30000,
     });
     const page = await app.firstWindow();
-    page.setDefaultTimeout(15000);
+    page.setDefaultTimeout(8000);
     await page.waitForLoadState('domcontentloaded');
     await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1440, 960));
     const shot = async (name) => {
@@ -108,51 +109,71 @@ async function main() {
       await page.screenshot({ path: path.join(output, `${name}.png`), animations: 'disabled', scale: 'css' });
       console.log(`Captured ${name}.png`);
     };
-    const dismissHireNotice = async () => {
-      const button = page.getByRole('button', { name: 'Dismiss Portfolio Crash Stress Lab is on your team', exact: true });
-      if (await button.isVisible()) await button.click();
+    const worker = 'Portfolio Crash Stress Lab';
+    const button = (name) => page.getByRole('button', { name, exact: true });
+    // Notices sit over the controls being documented.
+    const dismissNotices = async () => {
+      const dismiss = page.getByRole('button', { name: /^Dismiss / });
+      while (await dismiss.count()) await dismiss.first().click();
     };
 
     await expect(page.getByText('Hire a co-worker to get started.', { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Hire a co-worker', exact: true }).first().click();
+    await button('No thanks').click();
+    await button('Hire a co-worker').first().click();
     await expect(page.getByPlaceholder('Search co-workers')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Hire Portfolio Crash Stress Lab', exact: true })).toBeVisible();
+    await expect(button(`Hire ${worker}`)).toBeVisible();
     await shot('hire-catalog');
-    await page.getByRole('button', { name: 'Hire Portfolio Crash Stress Lab', exact: true }).click();
-    const openChat = page.getByRole('button', { name: 'Open conversation with Portfolio Crash Stress Lab', exact: true });
-    await expect(openChat).toBeVisible({ timeout: 20000 });
+    await button('Help').click();
+    await expect(page.getByPlaceholder('Ask how to do something')).toBeVisible();
+    await shot('help');
+    await button('Close help').click();
+    await button('Create a co-worker').click();
+    await expect(button('Copy prompt')).toBeVisible();
+    await shot('create-co-worker');
+    await button('Hire a co-worker').first().click();
+    await button(`Hire ${worker}`).click();
+    const openChat = button(`Open Chat with ${worker}`);
+    await expect(openChat).toBeVisible({ timeout: 8000 });
     await openChat.click();
     const answer = page.getByPlaceholder('Reply to the setup question…', { exact: true });
     await expect(answer).toBeVisible();
-    await dismissHireNotice();
+    await dismissNotices();
     await answer.fill(demoAnswer);
     await shot('chat-setup');
     await answer.press('Enter');
-    await expect(page.getByRole('button', { name: 'Pause Portfolio Crash Stress Lab', exact: true })).toBeVisible({ timeout: 20000 });
-    await page.getByRole('button', { name: 'View details for Portfolio Crash Stress Lab', exact: true }).click();
+    await expect(button(`Pause ${worker}`)).toBeVisible({ timeout: 8000 });
+    await button(`View details for ${worker}`).click();
     await page.getByRole('tab', { name: 'Status', exact: true }).click();
     await expect(page.getByText('Intake evidence', { exact: true }).first()).toBeVisible();
+    await dismissNotices();
     await shot('status');
+    await button('Graph').click();
+    await expect(page.getByRole('list', { name: 'Workflow stages', exact: true })).toBeVisible();
+    await shot('status-graph');
     await page.getByRole('tab', { name: 'Configure', exact: true }).click();
     await expect(page.getByText('Saved changes apply to the next run.', { exact: true })).toBeVisible();
     await shot('configure');
     await page.getByRole('tab', { name: 'Shifts', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Edit schedule Portfolio Crash Stress Lab', exact: true })).toBeVisible();
+    await expect(button(`Edit schedule ${worker}`)).toBeVisible();
     await shot('shifts');
-    await page.getByRole('button', { name: 'My Team', exact: true }).first().click();
-    await expect(page.getByRole('article', { name: 'Portfolio Crash Stress Lab performance', exact: true })).toContainText('Total runs');
+    await button('My Team').first().click();
+    await expect(page.getByRole('article', { name: `${worker} performance`, exact: true })).toContainText('Total runs');
     await shot('my-team');
-    await openChat.click();
+    await page.getByRole('button', { name: `Open conversation with ${worker}` }).first().click();
     await page.getByRole('textbox', { name: 'Ask this co-worker', exact: true }).fill('What are you responsible for?');
-    await page.getByRole('button', { name: 'Send message to Portfolio Crash Stress Lab', exact: true }).click();
-    await expect(page.getByRole('log', { name: 'Conversation messages', exact: true }).getByText(/What I can confirm|A deterministic mock result is ready for review/)).toBeVisible({ timeout: 20000 });
+    await button(`Send message to ${worker}`).click();
+    await expect(page.getByRole('log', { name: 'Conversation messages', exact: true }).getByText(/What I can confirm|A deterministic mock result is ready for review/)).toBeVisible({ timeout: 8000 });
+    await dismissNotices();
     await shot('chat');
-    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await button('Settings').click();
     await page.getByRole('radio', { name: 'Light', exact: true }).click();
+    // Released apps have no Developer section, so leave it out of the guide.
+    const developer = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Developer', exact: true }) });
+    await developer.evaluate((section) => { section.style.display = 'none'; });
     await shot('settings');
     await page.getByText('Backup and restore', { exact: true }).click();
-    await expect(page.getByRole('combobox', { name: 'Co-worker to back up', exact: true })).toContainText('Portfolio Crash Stress Lab');
-    await page.getByRole('button', { name: 'Restore and start from ZIP', exact: true }).scrollIntoViewIfNeeded();
+    await expect(page.getByRole('combobox', { name: 'Co-worker to back up', exact: true })).toContainText(worker);
+    await button('Restore and start from ZIP').scrollIntoViewIfNeeded();
     await shot('backup-and-restore');
     await page.getByRole('tab', { name: 'Resources', exact: true }).click();
     await expect(page.getByText('CPU capacity', { exact: true })).toBeVisible();
@@ -169,6 +190,17 @@ async function main() {
       window: { width: 1440, height: 960 },
       data: 'Isolated mock-data mode with sample catalog metadata and performance history. No live runtime, personal documents, or real credentials.',
     }, null, 2) + '\n');
+  } catch (error) {
+    // Show what the app displayed when an expected control was missing.
+    const failure = path.join(os.tmpdir(), 'otterdesk-docs-failure.png');
+    const page = app?.windows()[0];
+    if (page) await page.screenshot({ path: failure }).then(() => console.error(`Saved ${failure}`), () => {});
+    const logs = path.join(profile, 'logs');
+    for (const file of await fs.readdir(logs).catch(() => [])) {
+      const lines = (await fs.readFile(path.join(logs, file), 'utf8')).split('\n');
+      console.error(lines.filter((line) => /"level":"error"|ipc\.error/.test(line)).slice(-3).join('\n'));
+    }
+    throw error;
   } finally {
     if (app) await app.close();
     await fs.rm(profile, { recursive: true, force: true });

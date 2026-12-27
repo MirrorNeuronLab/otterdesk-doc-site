@@ -1,40 +1,43 @@
 ---
 title: Setup and configuration
-description: Complete guided setup in Chat, save credentials securely, and edit settings for later work.
+description: Answer setup questions in Chat, save credentials securely, and change settings later.
 ---
 
-New co-workers normally collect their required inputs in Chat. **Configure** provides a separate form for reviewing and editing saved settings.
+A new co-worker collects what it needs in Chat. **Configure** is a separate form for reviewing and changing saved settings.
 
 ## Complete first-time setup
 
-1. Open the newly hired co-worker.
-2. Read its introduction and current question.
-3. Where offered, select **Start from sample data** or **Use your own data**.
-4. Read the question above the message field. Write text answers in the composer. Use the dedicated control for files, folders, credentials, or structured answers.
-5. Continue until all required answers are confirmed.
+1. Open the new co-worker.
+2. Choose **Start from sample data** or **Use your own data** if both are offered.
+3. Answer the question above the message field. Type text answers in the message field. Use the buttons for files, folders, and suggested values.
+4. Continue until nothing is missing.
 
-<AppScreenshot src="/images/app/chat-setup.png" alt="Guided Chat setup with a current required question, previous context, and answer controls at the bottom." caption="The current setup question appears above the message field. This example uses a text answer." />
+<AppScreenshot src="/images/app/chat-setup.png" alt="Guided setup in Chat with the current required question and the message field below it." caption="The panel shows the current question and how many answers are confirmed." />
 
-**The last required answer can start work.** Sample selection saves and starts when its declared setup is complete. Own-data setup starts after its last required answer. A single-source setup with nothing else to answer can start immediately when ready. Review the task and inputs before making that final choice.
+**Your last answer can start the work.**
 
-Samples are available only when the blueprint declares them. Review a sample result before using your own data.
+| Your choice | When work starts |
+| --- | --- |
+| **Start from sample data** | Right away, once the sample setup is complete. |
+| **Use your own data** | After your last required answer. |
+| A single input source with nothing to answer | As soon as setup is ready. |
 
-## Review or change saved configuration
+Review your inputs before you give the last answer.
 
-1. Open the co-worker's **View details** control.
-2. Select **Configure**.
-3. Edit the relevant fields. Required fields and secure fields depend on the co-worker.
-4. Select **Save changes** to save the visible form together.
+Use **Change answer** to correct something, or **Change input source** to switch between sample data and your own. Less common choices are under **More options**. **Leave setup** returns you to the conversation, and confirmed answers stay saved.
 
-<AppScreenshot src="/images/app/configure.png" alt="The Configure tab showing editable co-worker settings and Save changes." caption="Configure is save-only. Start a later run explicitly after reviewing the saved values." />
+## Change saved settings
 
-Configure saves changes for the next run. Edits to an existing setup in Chat also apply to the next run. For a supported change during a run, such as [changing a live monitoring goal](/docs/chat#change-a-live-monitoring-goal), use the dedicated control and check its receipt.
+1. Select **View details → Configure**.
+2. Edit the fields.
+3. Select **Save changes**.
 
-## Inputs, defaults, and credentials
+<AppScreenshot src="/images/app/configure.png" alt="The Configure tab with editable settings, Move to another PC, and Save changes." caption="Configure only saves. Start a run yourself when you're ready." />
 
-- A bundled example path appears as **Sample data**. Remove it and choose your own location when switching to real inputs.
-- Confirm a suggested default to save it as your answer.
-- Use **Change input source** in guided setup to switch inputs without leaving Chat.
-- Enter passwords and API tokens in the dedicated secure controls. OtterDesk saves them in its encrypted desktop credential store.
+Changes apply to the next run. Work that's already running keeps its original settings. Some live co-workers have a separate control for changes during a run, such as [monitoring goals](/docs/camera-monitoring#choose-what-to-watch-for).
 
-If a save fails, correct the reported value or connection and choose **Try again**. Do not start until required setup is saved. See [Troubleshooting](/docs/troubleshooting) for runtime and connection failures.
+## Enter credentials safely
+
+Enter passwords and tokens only in the dedicated secure fields, never in a Chat message. OtterDesk encrypts them on this computer. A saved field shows **Saved securely**, and you can leave it empty to keep the saved value.
+
+If a save fails, correct the reported value and select **Try again**. See [Troubleshooting](/docs/troubleshooting#setup-does-not-start-work).

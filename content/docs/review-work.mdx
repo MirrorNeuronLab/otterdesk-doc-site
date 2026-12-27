@@ -11,6 +11,7 @@ Completed work appears in a compact **Run summary**. Read its overview, then sel
 
 - **Full report** opens a published interactive report in a full-window viewer. Its charts, diagrams, or playback controls remain available.
 - **Output folder** opens the locally available result folder. If the run has several output locations, use **Output folders** to choose one.
+- **Web UI**, when a run published one, opens its page. The summary can also tell you what to check first.
 - Use the expand control on a table, image, clip, or text report for a full-window view. Scroll wide tables sideways. Expanding a video pauses the inline player. Select Play to start playback in the viewer.
 - **Discuss findings** and **Discuss next step**, where offered, fill a Chat draft. Use the request's own controls to record a decision. Some report workspaces also offer a separate save or export for wording reviews.
 
@@ -18,10 +19,16 @@ Chat can reopen saved previews after restart. Keep the run's full output folder 
 
 ## Follow steps and activity
 
-In Chat, use **Show run progress** to open the **Run monitor** if it is hidden. Select **Review full progress** or **View details → Status** to inspect the full workflow. **List** shows the steps and **Graph** shows how they depend on each other. Select a step to focus its activity. Expand event details to read a full activity message.
+In Chat, select **Show run progress** to see each step. Select **Review full progress** or open **View details → Status** for the full workflow.
+
+**List** shows each step with its agents and latest events. Select a step to focus on it.
 
 <AppScreenshot src="/images/app/status.png" alt="The Status tab showing sample workflow steps and activity." caption="Select a step to see its activity and any preparation or processing measurements it reports." />
 
+**Graph** is a live map of the run. The strip at the top shows every stage. Select a step to see its goal, latest activity, time, attempts, and what it needs or leads to. The map also shows steps that are being tried again and steps added during the run.
+
+<AppScreenshot src="/images/app/status-graph.png" alt="The Workflow map with a finished step, a running step, and a step that is ready to start." caption="The map shows which steps are done, running, or still to come." />
+
 A step can show model download or loading progress. After the download reaches 100%, the step can still be preparing or processing inputs. Supported OCR and transcription steps show the amount processed and average speed once measurements arrive. See [Measure progress](/docs/documents-and-audio#measure-progress).
 
-The computer and reserved CPU, RAM, disk, and GPU amounts in Status show the run's assignment. Use [Resources](/docs/resources) for capacity and usage. **Inputs & outputs**, **Files**, and **Logs** provide more detail for investigating results.
+**Assigned node** and **Reserved resources** in Status show which computer has the run and what it holds. Use [Resources](/docs/resources) for capacity and usage. **Inputs & outputs**, **Files**, and **Logs** provide more detail for investigating results.

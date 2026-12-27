@@ -1,0 +1,45 @@
+---
+title: Monitor cameras
+description: Watch up to four camera streams for conditions you describe, and review the evidence.
+---
+
+**CCTV Operator** watches live camera streams and tells you when it sees something you asked about. It can miss events and make mistakes, so review the image before you act, and don't use it as your only safety control.
+
+It needs a computer with an NVIDIA GPU and at least 48 GiB of GPU memory. Check **Requirements** on its detail page for current needs.
+
+## Set up your cameras
+
+1. Hire **CCTV Operator** and open Chat.
+2. In **Camera streams**, choose a **Camera count** from one to four.
+3. Enter each camera's RTSP or RTSPS address in its secure field. Use addresses that the computer running the co-worker can reach.
+4. Select **Start monitoring**.
+
+Monitor only cameras that you're authorized to use, and follow the privacy and notice rules that apply to you.
+
+## Choose what to watch for
+
+Enter up to five visible conditions, one per line. Every camera checks every condition. For example:
+
+```text
+People without safety helmets
+Open loading door
+```
+
+- **For the next run:** save the goals in **Configure**. Leave them blank to monitor general activity.
+- **For the current run:** select **Change monitoring goals** in Chat, edit the list, and select **Apply goals**. **Restore saved goals** returns to the goals this run started with.
+
+If a message could mean either a new goal or a question about the past, Chat offers **Watch from now** and **Search saved footage**. If a change isn't confirmed, use **Check status** instead of sending it again.
+
+## Review what it saw
+
+Chat shows a possible match when a camera first reports it, and again if it returns after a clear sample. Select the thumbnail to see the image. A box around an object is an estimate for that snapshot.
+
+You can also ask about saved footage:
+
+> Did you find anyone wearing a red coat in the past hour?
+
+The answer includes capture times, how much footage was searched, and an image when one is available. In the camera workspace, switch between **Everything** and **Goal matches** to review observations.
+
+## Send alerts to Slack
+
+Open **View details → Integration** and [connect a public Slack channel](/docs/integrations). New match alerts post there as text while OtterDesk is open. Images stay in OtterDesk.

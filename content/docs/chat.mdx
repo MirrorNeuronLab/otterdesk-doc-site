@@ -1,42 +1,48 @@
 ---
 title: Chat with a co-worker
-description: Ask about work, respond to requests, review evidence, and control the selected co-worker.
+description: Ask about work, answer requests, review evidence, and control the co-worker.
 ---
 
-Select a co-worker in the sidebar or open it from My Team. Each hire has its own Chat, with saved messages, evidence, and decision receipts.
+Select a co-worker in the sidebar to open its Chat. Each co-worker keeps its own messages, evidence, and decisions.
 
-## Write a message or answer a request
+<AppScreenshot src="/images/app/chat.png" alt="A sample conversation with the Chat toolbar, live activity, the message field, and the Run progress panel." caption="The header shows the co-worker's mission and status. Run progress opens beside the conversation." />
 
-Use the message field at the bottom to ask a question. **Enter** sends and **Shift+Enter** adds a line break. Suggested inputs fill a draft you can edit before sending.
+## Write a message
 
-Setup questions, approvals, and other requests appear directly above the message field. Use **Previous request** and **Next request** if several are pending. **Hide request** makes room for a message while keeping the request open. Use **Show request** to return to it. Chat keeps the message draft and response draft separately during the app session.
+Type in the message field. **Enter** sends, and **Shift+Enter** adds a line. The suggested inputs icon fills a draft that you can edit first.
 
-A single choice or input source can submit on selection. Text answers, forms, and multiple selections have a submit action. Use dedicated controls for files, folders, and credentials. See [Approvals and requested input](/docs/approvals).
+Requests and setup questions appear in a panel above the message field. **Hide request** makes room while you write, and keeps the request open. See [Approvals and requested input](/docs/approvals).
 
-<AppScreenshot src="/images/app/chat.png" alt="A sample co-worker conversation showing its toolbar and the message field at the bottom." caption="Use the toolbar to open details or the workspace. The message field stays at the bottom." />
+## Ask about work
 
-## Ask about work in progress
+Try “What are you working on?” or “Which evidence supports this result?” You can ask while work is running, and Chat won't interrupt it.
 
-Try “What are you working on?” or “Which evidence supports this result?” You can ask while work is active. When verified work context is available, Chat can read it and cite available evidence. If Chat says its context is limited, use **Status** and the run's evidence to check current facts.
+| What you see | What it means |
+| --- | --- |
+| Short activity lines under a message | What the co-worker is doing now. They aren't saved. |
+| Limited guidance | Chat can answer general questions, but the co-worker's work details aren't connected yet. Check **Status** for facts. |
+| **Conversation unavailable** | The Chat model isn't ready. Your history and setup controls still work, and the co-worker keeps running. Select **Try again**. |
 
-Use **Stop response** to cancel a read-only reply or stop waiting for a command’s result. If you stopped waiting for a command that may already have been accepted, check its status before sending it again.
+Select **Stop response** to end a reply. If you stop while a command is being confirmed, check its status before you send it again.
+
+Chat can be wrong. Check important answers against the cited evidence.
 
 ## Start, pause, or resume work
 
-An explicit request to start or resume asks for confirmation. Select its confirmation button, or reply with a clear affirmative immediately after the request for confirmation. Confirmations expire after five minutes. An explicit pause or hold leaves work resumable. A stop request cancels the execution.
+Use the button in the toolbar, or ask in Chat. A request to start or resume asks you to confirm first, and the confirmation expires after five minutes. Pausing keeps the work so you can resume it. Stopping cancels it. See [Start, pause, and retry work](/docs/run-and-pause).
 
-First-time setup can start work after the final required answer. See [Setup](/docs/setup) and [Run controls and recovery](/docs/run-and-pause).
+## Get guided help
 
-## Change a live monitoring goal
+Chat can offer help with setup, a failed run, or a schedule. Accepting opens a guided task that shows its changes before you save. **Dismiss** stops further offers from this co-worker. You can still ask for help.
 
-For a supported running CCTV co-worker, use **Change monitoring goal** to apply a condition from now on or restore the saved goal. If a message could mean either a new goal or a question about the past, Chat offers **Watch from now** and **Search saved footage**. If the change is still unconfirmed, use **Check status** to check the same request. Review a new observation to see what the co-worker has analyzed under the applied goal.
+## Upload a scan
 
-## Get help with a task
-
-If Chat offers setup, recovery, or schedule help, accept it to open the guided task. Review the proposed changes before submitting them. **Dismiss** hides future unsolicited help for this co-worker. You can still ask for help in Chat.
+Some co-workers accept a file in Chat. **CT reader** shows a **+** button for `.nii` or `.nii.gz` scans up to 64 MiB. It's a research preview and isn't for diagnosis. It needs an NVIDIA GPU with at least 48 GiB of memory.
 
 ## Find earlier messages
 
-Use **Search conversation**. Press **Enter** or **Shift+Enter** to move through results and **Escape** to close search. Search can reveal matching details in a collapsed report. Chat keeps your place while you read earlier messages. The latest-message control shows how many updates arrived while you were away from the end.
+Select **Search conversation**. **Enter** and **Shift+Enter** move through results, and **Escape** closes search. Search also looks inside collapsed reports.
 
-Report actions such as **Discuss findings** prepare a follow-up draft. Review and send it when ready. To manage saved instructions or browse files, see [Memory and files](/docs/memory-and-files).
+Chat keeps your place while you read earlier messages, and counts the updates that arrive in the meantime. To copy a message, point at it and select **Copy**.
+
+To manage saved instructions or browse files, see [Memory and files](/docs/memory-and-files).

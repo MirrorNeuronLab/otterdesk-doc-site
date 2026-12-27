@@ -3,7 +3,7 @@ title: Compare co-worker performance
 description: Read My Team measurements and the Performance tab without confusing runtime success with result quality.
 ---
 
-**My Team** compares your co-workers using recorded runtime history. Each card leads with the co-worker and status, then shows available measurements.
+**My Team** compares your co-workers using recorded runtime history. Each card shows the co-worker's status and its available measurements.
 
 <AppScreenshot src="/images/app/my-team.png" alt="My Team showing recorded run counts, running time, tokens, and success rate for a sample co-worker." caption="Select a card’s measurements or update footer to open its Performance tab." />
 
@@ -13,11 +13,11 @@ Select a card's measurements in My Team, or open the co-worker's **View details 
 
 | Measurement | How to read it |
 | --- | --- |
-| Running time | Recorded active execution time, distinct from elapsed wall-clock time or a schedule window. |
+| Running time | Time spent working. It excludes queued and paused periods. |
 | Tokens | Reported model token usage; missing or estimated usage is labeled. |
 | Total runs | The recorded executions included in the runtime's analysis. |
 | Successful / failed runs | Run outcomes recorded by the runtime. |
-| Success rate | The reported proportion of successful runs in the analysis. Review coverage and exclusions before comparing. |
+| Success rate | Successful runs as a share of successful and failed runs. Cancelled and unfinished runs don't count. |
 
 A co-worker with no recorded runs has no performance history to display. Check labels for estimates, partial history, or stale readings before comparing.
 

@@ -1,41 +1,53 @@
 ---
 title: Find your way around
-description: Know where Chat, co-worker details, schedules, settings, and runtime status live.
+description: Know where Chat, co-worker details, schedules, settings, and status live.
 ---
 
-OtterDesk opens to **My Team**. The sidebar keeps your hired co-workers available while you inspect their conversations and work.
+OtterDesk opens to **My Team**. The sidebar keeps your co-workers one click away on every page.
 
-<AppScreenshot src="/images/app/my-team.png" alt="My Team cards alongside the persistent sidebar and bottom Quick view controls." caption="Open a co-worker from the sidebar, or compare its recorded performance from My Team." />
+<AppScreenshot src="/images/app/my-team.png" alt="My Team cards beside the sidebar, with Quick view and status controls in the bottom bar." caption="Open a co-worker from the sidebar, or compare recorded performance in My Team." />
 
-## Main surfaces
+## Sidebar
 
-| Surface | Use it for |
+| Item | Use it to |
 | --- | --- |
-| **Hire a co-worker** | Search the catalog, inspect requirements and trust details, and hire a role. |
-| **My Team** heading | Compare team members and their recorded performance. Select a card header for Chat or its measurements for Performance. |
-| A co-worker in the sidebar | Open that co-worker's contextual Chat. Use **Running only** to filter the list and **Show everyone** to clear the filter. |
-| **Collaboration** | Configure compatible co-workers around a shared goal. |
-| **Settings** | Open General, Archived, Resources, and Updates. |
-| **Help** | Open this guide. |
-| Account button | Sign in or inspect your connected account and balance. |
+| **Hire a co-worker** | Search the catalog, check requirements and trust details, and hire a role. |
+| **Create a co-worker** | Build a role for your own task with Codex or Claude Code. |
+| **Collaboration** | Connect compatible co-workers around a shared goal. |
+| **My Team** | Compare your co-workers and their recorded performance. |
+| A co-worker's name | Open its Chat. Co-workers that share a board appear as one stacked group. |
+| **Running only** | Show only running co-workers. **Show everyone** clears the filter. |
+| **Sign in** or your name | Connect an account, or see your balance. |
+| **Help** | Ask a question, see your next step, or open this guide. |
+| **Settings** | Open General, Resources, and Archived. |
+
+Use the back and forward arrows to return to earlier pages. Press **⌘K** on macOS or **Ctrl+K** on Windows and Linux to open the command palette.
 
 ## Co-worker details
 
-From Chat, select **View details** in the toolbar. Hover over icon buttons to see their tooltips.
+In Chat, select **View details** in the toolbar.
 
-- **Overview** for mission, saved context, status, and advanced run identifiers.
-- **Performance** for recorded running time, tokens, and run outcomes.
-- **Configure** for saved inputs and settings.
-- **Status** for workflow steps, graph, and run assignment.
-- **Shifts** for this co-worker's schedule and calendar.
-- **Inputs & outputs** for available run inputs and results.
-- **Integration** for supported Slack and external AI connections.
-- **Logs** for detailed activity for investigation.
+| Tab | What it shows |
+| --- | --- |
+| **Overview** | Mission, status, hardware requirements, and runtime details. |
+| **Performance** | Recorded running time, tokens, and run outcomes. |
+| **Configure** | Saved inputs and settings for the next run. |
+| **Status** | Workflow steps, a live map of the run, and the assigned computer. |
+| **Shifts** | This co-worker's schedule and calendar. |
+| **Inputs & outputs** | Files and dashboard reported by the current run. |
+| **Integration** | Slack and external AI connections. The number shows how many are available. |
+| **Logs** | Detailed activity, logs, and events. |
 
-## Workspace and bottom bar
+**More actions** contains **Export ZIP** and **Archive**.
 
-In Chat, the **Run monitor** follows preparation and active workflow steps. Use **Show workspace panel** for **Files**, **Memory**, and the co-worker’s **Dashboard** when available. Select **Back** inside the workspace to switch views.
+## Chat workspace
 
-**Quick view** in the bottom bar lets you inspect running and queued work. Nearby controls show notifications and **Core status**. The header shows **Local** or **Client mode** and the connected computers. Resource readings include activity outside OtterDesk.
+Select **Show workspace panel** in Chat to open **Files**, **Memory**, **Run progress**, and the co-worker's **Dashboard** when it has one. Select **Back** to return to the list. In a narrow window, the panel opens over Chat. Press **Escape** to close it.
 
-Use the sidebar's back and forward arrows to revisit surfaces. The command palette provides another route to app actions.
+## Header and bottom bar
+
+- **Header:** shows **Local** or **Client mode**, your connected computers, and their measured CPU, GPU, and memory use. Select **+** to add a computer.
+- **Quick view:** lists running and queued work.
+- **Review count:** shows how many items need you. Select it to open My Team.
+- **Bell:** opens your [notifications](/docs/help-and-notifications#notifications).
+- **Status:** opens **Core status** for the runtime and models.

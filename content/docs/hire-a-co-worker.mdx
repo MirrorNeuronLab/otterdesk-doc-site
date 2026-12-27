@@ -1,40 +1,45 @@
 ---
 title: Hire a co-worker
-description: Inspect a role, its requirements, and its data boundaries before adding it to My Team.
+description: Inspect a role, its requirements, and what it can access before you add it to My Team.
 ---
 
-Select **Hire a co-worker** in the sidebar, then search or filter by category. In client mode you can browse before connecting a computer. [Connect a computer](/docs/connect-computers) to enable hiring.
+Select **Hire a co-worker** in the sidebar, then search or choose a category. In client mode you can browse first, and [connect a computer](/docs/connect-computers) when you want to hire.
 
-<AppScreenshot src="/images/app/hire-catalog.png" alt="Sample catalog cards with search, category filters, hardware notices, and hiring controls." caption="Each catalog entry offers View details before you hire." />
+<AppScreenshot src="/images/app/hire-catalog.png" alt="Sample catalog cards with category tabs, search, badges, and hiring controls." caption="Badges show the price, hardware needs, and whether a role is air-gapped." />
 
 ## Inspect the role
 
-Select **View details** and check the information supplied by the catalog:
+Select **View details** and check what the catalog says:
 
 | Detail | What to check |
 | --- | --- |
-| Mission and **What to expect** | Does this role solve the task you actually have? |
-| **You provide** | Do you have the required input, permission to use it, and any necessary credentials? |
-| **You receive** and **Example result** | Will the result support a decision you can review? |
-| **How it works** and **Skills used** | Are its approach and dependencies appropriate for the task? |
-| **Requirements** | Can a healthy connected computer meet the specific CPU, memory, GPU, and platform needs? |
-| **Trust profile** and terms | Which data can it access, what are its limits, and which actions require you? |
-| Credits | Does this role require an account or paid access? |
+| **What to expect** | Does this role solve the task you have? |
+| **Credits** | Is it free, or does it need an account and credits? |
+| **You provide** | Do you have the input and permission to use it? |
+| **You receive** | Will the result support a decision that you can review? |
+| **First run** | Does it include a sample, or do you need your own inputs? |
+| **How it works** and **Skills used** | Is the approach suitable for the task? |
+| **Requirements** | Can one of your computers meet the hardware needs? |
+| **Capabilities and limits** | What can't it do? |
 
-If a field says **No data**, check the co-worker's requirements or data access before relying on that capability. An **Air-gapped** badge appears when the catalog declares it.
+**No data** means that the catalog doesn't say. Check with the publisher before you rely on it.
+
+## Read the trust profile
+
+**Trust profile** tells you where the co-worker runs, whether it may use the internet, which inputs it reads, and which private details it asks for. OtterDesk stores those private details encrypted on this computer.
+
+An **Air-gapped** badge means the internet is blocked while the co-worker works. It can still use the computer it runs on and exact addresses on your local network. After you hire it, the badge appears in Chat and My Team when the runtime confirms the block. **No badge isn't a promise either way.** An older runtime may not report it.
 
 ## Hire and open
 
 1. Select **Hire** on a card or **Hire co-worker** on its detail page.
-2. Follow the hiring progress. You can use other parts of the app while it prepares the co-worker.
-3. Wait for the confirmation, then choose **Open conversation**, or select the co-worker in My Team.
+2. Keep using the app while OtterDesk prepares the co-worker.
+3. Select **Open Chat** in the confirmation, or select the co-worker in My Team.
 
-OtterDesk checks hardware requirements before committing the hire. If the check fails, use the reported requirement to choose a suitable computer. See [Resources](/docs/resources).
+OtterDesk checks the hardware first. **Compatible computer needed** means no available computer meets the requirements, and nothing was hired. Select **Open resources** to compare your computers, or **Keep browsing**.
 
 ## What happens next
 
-Chat introduces the new co-worker and collects required setup. Choosing sample data or answering the final required question can start work. To inspect or edit settings without starting, use **View details → Configure**.
+The co-worker introduces itself in Chat and asks for the inputs it needs. Choosing sample data or answering the last question can start work. See [Setup and configuration](/docs/setup).
 
-For folder-based tasks, see how the [OCR worker and Transcription worker](/docs/documents-and-audio) handle inputs and reports.
-
-Continue with [Setup and configuration](/docs/setup).
+Can't find a suitable role? [Create your own](/docs/create-a-co-worker). To hire a coordinator with its specialists, see [Co-worker suites](/docs/co-worker-suites).

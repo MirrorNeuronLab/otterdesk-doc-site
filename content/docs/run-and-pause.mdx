@@ -1,48 +1,53 @@
 ---
-title: Run controls and recovery
-description: Start later work, pause or resume a run, handle queues, and retry a failed attempt.
+title: Start, pause, and retry work
+description: Control a run, understand why it's waiting, and recover from a failure.
 ---
 
-A batch co-worker performs bounded work and finishes. A live or service co-worker can remain active until paused or stopped. Review which kind you hired before deciding whether work is taking too long.
+A batch co-worker does one piece of work and finishes. A live co-worker keeps running until you pause or stop it. Opening a co-worker never starts it.
 
 ## Choose the right control
 
 | Action | What it does |
 | --- | --- |
-| **Start now** | Starts a run using the saved setup. |
-| **Pause** | Pauses the current execution so it can be resumed. Future schedules are controlled in **Shifts**. |
-| **Resume** | Continues the paused execution with its original inputs. |
-| **Stop**, when offered | Cancels the execution. |
-| **Retry run** | Plans a new attempt of an eligible failed execution, preserving verified completed work. |
-| **Start new run** | Starts fresh work; use it when inputs or result-defining settings change. |
+| **Start now** | Starts a run with the saved settings. |
+| **Pause** | Pauses the current run so you can continue it later. |
+| **Resume** | Continues the paused run with its original inputs. |
+| **Stop**, when you ask in Chat | Cancels the run. You can't resume it. |
+| **Retry run** | Continues a failed run and keeps its completed steps. |
+| **Start new run** | Starts again from the beginning. Use it after you change inputs. |
 
-Use the run control in the Chat toolbar or the co-worker’s details. Hover over the control to see its action.
+The run button is in the Chat toolbar and in the co-worker's details. You can also ask in Chat.
 
-## Start and follow progress
+**Pausing a run doesn't pause its schedule.** To prevent future automatic starts, pause the schedule in [Shifts](/docs/schedules#pause-future-starts).
 
-Check required setup, then select **Start now**. Follow preparation and active steps in the Chat **Run monitor** or **View details → Status**. Use **Show run progress** if the monitor is hidden. Work can continue after the command is accepted or the app loses its connection. Check the existing run's status when you reconnect.
+## Follow progress
 
-A live co-worker can keep running after its startup steps finish. Check its status and Dashboard to see when its service is ready.
+Select **Show run progress** in Chat, or open **View details → Status**. You can close OtterDesk after a run starts and check it later, as long as the computer doing the work stays on.
 
-## When the computer is busy
+A live co-worker keeps running after its startup steps finish. Open its **Dashboard** when it's ready.
 
-If **Resources are busy** appears, select **Queue run** to wait, **Review running work** to inspect the blocker, or **Cancel**. Open **Quick view** to find **Waiting for resources**, the destination computer, and any queue position.
+## When a run is waiting
 
-- **Cancel queued start** cancels only while it remains queued.
-- **Schedule a time** defers the same queued work until the selected time. The run still waits for capacity.
-- Paused work or cleanup can still hold resources. Check the blocker instead of repeatedly starting another run.
+If the computer is busy, your run joins a queue. It shows **Waiting to start** with the reason, and starts by itself when resources are free. You don't need to select **Start now** again.
 
-The runtime starts queued work when eligible resources become available. See [Resources](/docs/resources).
+Open **Quick view** in the bottom bar to see the computer and queue position:
+
+- **Cancel queued start** removes the run from the queue.
+- **Schedule a time** waits until the time you choose. The run still needs free resources then.
+
+A paused run can keep its computer reserved. If something is blocking the queue, check for paused work first. See [Resources](/docs/resources#why-a-run-waits).
+
+## When a run can't start
+
+**Couldn't start** means that waiting won't help yet. Read the message, which can name what the computer has and what the work needs. Fix the issue, for example by stopping other GPU work, then select **Try again**.
 
 ## Retry a failed run
 
 1. Open the failed run's details and select **Retry run**.
-2. Review the reported cause, steps to preserve, steps to retry, and consumed running time.
-3. Adjust only the settings explicitly offered by the recovery plan, if needed.
-4. Submit the reviewed retry once, then follow the accepted attempt.
+2. Read the cause, the steps to keep, and the steps to retry.
+3. Change a retry setting if one is offered.
+4. Submit the retry.
 
-Retry needs a retained, verified checkpoint. If recovery is unavailable, read the reason before choosing **Start new run**.
+A retry uses the original inputs and needs saved progress. If none is available, or you changed inputs or settings, use **Start new run**.
 
-## Interrupt safely
-
-If you need both current work and future automatic starts to stop, pause the run and pause its schedule separately. After a connection interruption, inspect the status of the existing action before sending another command.
+After a connection problem, check the run's status before you send another command. The first one may have been accepted.

@@ -1,27 +1,40 @@
 ---
-title: Use Slack with a co-worker
-description: Connect a supported co-worker to a Slack channel and inspect its route.
+title: Connect Slack
+description: Link a co-worker to a public Slack channel for replies and alerts.
 ---
 
-For eligible co-workers, the **Integration** tab provides Slack connection and channel routing. Check the co-worker's support and response-service readiness before relying on a route.
+Connect a co-worker to a public Slack channel so your team can ask it questions there. Each channel belongs to one co-worker.
+
+**CCTV Operator** includes Slack. For another co-worker, add it first by running this command with a name for the connection and the co-worker's **Job ID** from **View details → Overview**:
+
+```bash
+mn job connect slack --name <connection-name> --job-id <job-id>
+```
 
 ## Connect a channel
 
-1. Open the co-worker's **View details → Integration** tab.
-2. Under **Slack**, select **Enable**. Use **Show setup details** for the Slack app's Socket Mode, scopes, and event requirements. Enter its bot and app-level tokens in the wizard, then choose **Connect OtterDesk to Slack**.
-3. Choose **Create new → Create and route** or **Use existing → Map selected**. You can also map a channel by ID.
-4. Check **Workspace routes** for the mapping and **Listening** for the connection state.
+1. Open **View details → Integration**. If Slack says the runtime job isn't created yet, finish setup and start the co-worker once.
+2. Select **Connect Slack**, then open the authorization link. A workspace administrator may need to approve the app. They can do that while OtterDesk is closed.
+3. In Slack, invite the app to a public channel.
+4. Back in OtterDesk, select **Check authorization**, choose the channel, and select **Connect channel**.
 
-Keep channels limited to material appropriate for the co-worker's mission. OtterDesk sends routed channel messages to the co-worker. Review access with the workspace owner when needed.
+The panel shows **Connected** when messages can flow.
 
-## What Slack replies do
+Everyone in the channel can read the co-worker's replies. Choose a channel whose members may see that material.
 
-Use Slack for replies. Start and pause work, change settings, and handle formal reviews in OtterDesk.
+## What people can do from Slack
 
-If replies are unavailable, check the route, listener status, and the co-worker's response readiness.
+Messages from Slack get guidance only. They can't start or pause work, approve requests, use tools, or change settings or memory. Do those in OtterDesk.
 
-## Change or remove a route
+[Camera match alerts](/docs/camera-monitoring#send-alerts-to-slack) post as text, and the images stay in OtterDesk.
 
-Use **Update** to change the route or **Remove** to remove its mapping. Use **Pause** to suspend the Slack listener or **Disconnect** when the workspace connection is no longer needed.
+**Keep OtterDesk open and the computer awake.** Replies and alerts stop when either is off.
 
-For a client that needs direct co-worker tools, see [Connect an external AI tool](/docs/external-ai). That connection grants different capabilities and requires separate authorization.
+## Pause or remove the connection
+
+- **Pause delivery** stops replies and alerts for this co-worker.
+- **Disconnect** removes its Slack connection.
+
+Both affect only this co-worker. If you see **Workspace access revoked**, connect again with an administrator's approval. If you see **Connection unavailable**, check your network and that OtterDesk is running.
+
+To let another AI tool use a co-worker, see [Connect an external AI tool](/docs/external-ai).

@@ -1,0 +1,46 @@
+---
+title: Create a co-worker
+description: Describe a task, build a co-worker with Codex or Claude Code, and hire it from your catalog.
+---
+
+If no role in the catalog fits, build your own. You describe the work, and Codex or Claude Code builds the co-worker with [Synapse](https://github.com/MirrorNeuronLab/Synapse), an extension of the runtime. You don't need to write code.
+
+## Before you start
+
+- Codex or Claude Code on this computer, with your own subscription. Building a co-worker uses that subscription, not an OtterDesk API key.
+- A runtime that supports extensions. If the chat reports that it doesn't, update the runtime and try again.
+
+## Build it
+
+<AppScreenshot src="/images/app/create-co-worker.png" alt="The Create a co-worker page with a description field, Copy prompt, and Open the catalog." caption="Describe the work, paste the prompt, then hire the finished co-worker." />
+
+1. Select **Create a co-worker** in the sidebar.
+2. Describe what goes in, what should come out, and what the co-worker may do on its own. You can also leave this empty and explain it in the chat.
+3. Select **Copy prompt** and paste it into a new Codex or Claude Code chat. If the chat asks to use the runtime on this computer, allow it.
+4. Answer its questions and approve the design. The first time, the chat adds Synapse to your runtime.
+5. When the chat reports that it's finished, select **Open the catalog**. Your co-worker comes first and is marked **Custom**.
+6. [Hire it](/docs/hire-a-co-worker) and complete its setup in Chat.
+
+The prompt contains no credentials, and it tells the chat not to hire the co-worker or start a run. Those steps stay with you.
+
+## Describe the work well
+
+A useful description names the input, the result, and the limits:
+
+> Read the supplier invoices in a folder, compare them with our price list, and report every difference with its source. Don't change any files.
+
+Try the finished co-worker on a small example first, and check its evidence before you rely on it.
+
+## Keep your description private
+
+Codex or Claude Code receives what you write and anything you share in that chat. Leave out passwords, tokens, and confidential data. The co-worker asks for credentials later, in OtterDesk's secure fields.
+
+## Remove a custom co-worker
+
+The runtime holds the only copy of a custom co-worker. Archiving a hire keeps the catalog entry. To delete the source, run this command with the co-worker's ID:
+
+```bash
+mn blueprint remove <id>
+```
+
+This can't be undone.

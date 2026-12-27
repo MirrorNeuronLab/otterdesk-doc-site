@@ -1,35 +1,54 @@
 ---
-title: Resources and waiting work
-description: Read measured capacity, inspect run reservations, and understand why a start is waiting.
+title: Resources
+description: Check what your computers can run, and see why a co-worker is waiting.
 ---
 
-Open **Settings → Resources** to inspect execution capacity. Use **This computer** or **Full cluster** where available. In client mode, check the connected execution computer.
+Open **Settings → Resources** to see the runtime, capacity, and connected computers.
 
-<AppScreenshot src="/images/app/resources.png" alt="Settings Resources with local capacity and connected-computer controls." caption="Inspect per-computer capacity before assuming a co-worker’s hardware requirements can be met." />
+<AppScreenshot src="/images/app/resources.png" alt="Settings Resources with runtime status, logs, capacity, and connected computers." caption="Start with the runtime status, then check each computer's capacity." />
 
-## Keep capacity, usage, and reservations separate
+## Check the runtime
 
-| View | What it tells you |
+| Status | What to do |
 | --- | --- |
-| Resources | Reported capacity of a computer or the cluster. |
-| Header resource readings | Measured cluster activity, including models and other applications. CPU shows one-minute load relative to core count. GPU shows used device memory. |
-| Co-worker **Status** assignment | The computer and resource amounts reserved for the current run, when available. |
-| **Quick view** | Active and queued work, including the reported blocker and queue position. |
+| **Ready** | Nothing. |
+| **Setting up** or **Checking** | Wait for it to finish. |
+| **Not set up** | Select **Set up runtime**. |
+| **Stopped** | Select **Start runtime**. |
+| **Needs review** | Read the message, then select **Repair runtime**. |
 
-A dash means a reading is unavailable. On unified-memory hardware, GPU and system readings can include the same physical memory.
+**Runtime details** lists installed components and the connection, for troubleshooting.
 
-## When hiring needs more hardware
+## Tell capacity from usage
 
-Read the exact requirement in the catalog details. A suitable healthy computer must meet the required GPU vendor, memory, and other constraints. Check the capacity of the individual device where the work will run.
+| Where | What it tells you |
+| --- | --- |
+| **Capacity** | What **This computer** or the **Full cluster** offers. |
+| **Computers** | The hardware of each computer. |
+| Header readings | What is in use right now, including other apps and models. |
+| **View details → Status** | What the current run has reserved, and where. |
 
-If Docker limits CPU or memory, adjust its resource allocation on the relevant computer, then refresh OtterDesk's resource view. You can also [connect a suitable trusted computer](/docs/connect-computers).
+A dash means that no reading is available. On computers with shared memory, the GPU and memory readings can include the same memory.
 
-## When a start waits for resources
+## When a role needs more hardware
 
-The runtime admits work on its owner computer. A run can reserve that computer's CPU, RAM, and GPUs. Co-worker models and services share the run's allocation. If **Resources are busy** appears, select **Queue run** or **Review running work**. Pausing can retain a reservation, and terminal cleanup may take time before resources are released.
+One computer must meet the whole requirement, including the GPU vendor and memory. Two smaller GPUs on different computers don't add up. Compare the role's **Requirements** with **Computers**, or [connect a suitable computer](/docs/connect-computers).
 
-Use **Quick view** to inspect the destination and blocker. Queue controls can cancel the queued start or defer it to a time. See [When the computer is busy](/docs/run-and-pause#when-the-computer-is-busy).
+If the runtime uses Docker, you can raise its CPU and memory limits in **Docker Desktop → Settings → Resources → Advanced**.
 
-## Move a co-worker, when supported
+## Why a run waits
 
-In **View details → Configure**, open **Move to another PC** when available. Select the destination, check runtime eligibility, and choose **Move co-worker**. Wait for the reported result and confirm the destination in Status.
+A run reserves CPU, memory, and all GPUs on its computer, so another run may have to wait. Waiting runs start by themselves. A paused run can keep its reservation, and cleanup after a run can take a moment.
+
+Use **Quick view** to see what a run is waiting for, cancel it, or choose a later time. See [When a run is waiting](/docs/run-and-pause#when-a-run-is-waiting).
+
+## Free up space
+
+**Advanced → Recovery storage** shows how much is kept so that failed runs can be retried. It stays until you delete the run or co-worker. Large files also come from models and results, so check your output folders.
+
+## Move a co-worker
+
+1. Stop the co-worker's work.
+2. Open **View details → Configure → Move to another PC**.
+3. Choose the **Destination PC** and select **Move co-worker**.
+4. Wait for the confirmation, then check the assigned computer in **Status**.

@@ -1,26 +1,41 @@
 ---
-title: Connect another computer
-description: Attach an execution computer in client mode or add capacity to a local cluster.
+title: Connect computers
+description: Run co-workers on another computer, or combine several computers.
 ---
 
-Connect a trusted, reachable computer that is running a compatible MirrorNeuron runtime. In **Client mode**, that computer runs your co-workers. On a computer that already runs the runtime, adding another computer joins it to the cluster.
+Connect a computer you trust that runs the MirrorNeuron runtime. In **Client mode**, that computer runs your co-workers. If this computer already runs co-workers, adding another one gives you more capacity.
 
-## Connect the computer
+## Prepare the other computer
 
-1. On the execution computer, run `mn runtime start`.
-2. Note the host address and copy the runtime control token it prints.
-3. In OtterDesk, use the add-computer button in the header or open **Settings → Resources** and use its connection control.
-4. In **Connect another computer**, enter **Hostname or IP address** and **Token from mn runtime start**. If the runtime uses a custom port, enter it in **Port**.
-5. Select **Connect computer** and wait for confirmation.
+On the computer that will run the work, do one of these:
 
-Client mode validates and saves its first execution connection for both OtterDesk and the client CLI. When joining two execution computers, the runtime confirms reciprocal federation before reporting success.
+- **It has OtterDesk:** open **Settings → Resources → Computers** and copy the **Hostname**, **Port**, and **Connection token**.
+- **It has only the runtime:** run this command and note the address and token it prints.
 
-## Verify the result
+  ```bash
+  mn runtime start
+  ```
 
-Look for the computer in the header and **Settings → Resources**. Inspect its capacity and health. In client mode, the catalog can load before any computer is connected. Hiring becomes available when OtterDesk can read the execution computer's resources.
+Both computers must be able to reach each other on your network. A Windows PC can connect to other computers, but it can't share its own runtime with them.
 
-On an execution computer, Resources can also show the target and token that another computer needs to connect to it. Treat the token as a credential.
+## Add it
 
-## Leave a computer
+1. Select **+** at the top right, or **Connect another computer** in **Settings → Resources**.
+2. Enter the **Hostname or IP address**, **Port**, and token. The default port is 55051.
+3. Select **Connect computer** and wait for the confirmation.
 
-Use **Leave** for the relevant computer where the control is available. Check which co-workers and files it owns before disconnecting. For connection errors, confirm reachability, runtime readiness, and the current token. See [Troubleshooting](/docs/troubleshooting).
+The computer appears in the header and in **Settings → Resources → Computers** with its operating system, processor, and GPU memory.
+
+**Treat the connection token like a password.** Anyone who has it and can reach the computer may be able to connect.
+
+On macOS, if the connection fails, open **System Settings → Privacy & Security → Local Network** and allow OtterDesk.
+
+## Connect an iPhone or iPad
+
+In **Settings → Resources → Computers**, select **Show connection QR code** and scan it with OtterDesk for iOS on the same local network. The code contains connection details, so keep it out of screenshots and screen shares.
+
+## Remove a computer
+
+Select **Leave** beside the computer in **Settings → Resources**. First check whether any co-workers or files are on it. To move a co-worker, see [Move a co-worker](/docs/resources#move-a-co-worker).
+
+If a connection fails, see [Troubleshooting](/docs/troubleshooting#another-computer-will-not-connect).

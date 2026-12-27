@@ -1,31 +1,58 @@
 ---
 title: Connect an external AI tool
-description: Enable a co-worker’s MCP connection deliberately, authorize the client, and revoke it when finished.
+description: Use a co-worker from Codex, Claude, or ChatGPT, and revoke access when you're done.
 ---
 
-A supported external AI client can connect to a co-worker through MCP. This can grant access to work, declared domain tools, and run controls. Enable it only for clients you trust.
+An external AI tool can use a co-worker through MCP. **It can read the co-worker's work, use its tools, and control its runs.** The tool, and the model behind it, receives what it reads. Connect only tools you trust.
 
-## Enable the co-worker connection
+## Turn on access
 
 1. Open **View details → Integration**.
-2. Under **MCP**, enable **Allow external AI tools**.
-3. Review the server URL. For a reachable HTTPS address, open **Connection settings**, enter the full **Reachable MCP URL** with the same co-worker path, and select **Reconnect MCP**.
-4. Use **Copy URL** and **Copy connection code** to copy them separately.
+2. Under **MCP**, turn on **Allow external AI tools**.
 
-The runtime needs owner API authentication. If the panel says **Configure MN_API_TOKEN**, set the private owner token on the runtime and restart its API with `mn runtime restart-sidecars --api`. Make the same token available to OtterDesk through `MN_HOME/api.token` or `OTTERDESK_MIRROR_NEURON_API_TOKEN`, then select **Try again**. Use the separate connection code in the client authorization form.
+If you see a message about `MN_API_TOKEN`, see [Set the owner token](#set-the-owner-token).
 
-## Authorize your client
+## Use it in Codex or Claude Code
 
-Use the client's supported MCP setup and browser OAuth flow. Paste the private connection code only into the authorization form. A remote client cannot reach a localhost address on your computer without an appropriate secure tunnel or reachable HTTPS endpoint.
+1. Select one prompt and paste it into a new chat:
+   - **Copy usage prompt** connects the co-worker and saves a small skill, so you can ask for it by name later.
+   - **Copy setup prompt** only connects the co-worker and checks it.
+2. When the browser asks you to sign in, select **Copy connection code** in OtterDesk and paste the code there. **Never paste it into the chat.**
+3. If the tool asks for a restart or a new chat, do that before you request work.
 
-For clients that can configure MCP from a setup prompt, use **Copy setup prompt** and follow the client’s setup flow. Enter the separate connection code in the browser authorization form.
+The prompts contain no connection code and don't start a run. A tool on the same computer can use the local address.
 
-If the client needs a restart or new conversation to load tools, complete that step before requesting work.
+## Use it in ChatGPT
 
-## Verify scope and revoke access
+ChatGPT and other remote tools can't reach an address on your computer. You need an HTTPS address or a secure tunnel to the runtime.
 
-Begin with a read-only check of the user manual and run status. Confirm the result refers to the intended co-worker.
+1. If you have an HTTPS address, open **Connection settings**, enter it as **Reachable MCP URL** with the same co-worker path, and select **Reconnect MCP**.
+2. In ChatGPT, open **Plugins** and choose **+ → Add custom MCP server**.
+3. Paste the address from **Copy URL** and choose **OAuth**. For a private runtime, choose **Tunnel** instead of entering a local address.
+4. Paste the connection code into the browser form.
+5. Start a new chat, select the plugin with `@`, and ask it to report the current run status.
 
-Disable **Allow external AI tools** to revoke external connections. Desktop Chat and GUI controls remain available. Reconnecting with changed connection settings rotates the code and revokes earlier connections.
+Menus and availability depend on your ChatGPT plan and workspace policy. See the [OpenAI connection guide](https://developers.openai.com/plugins/deploy/connect-chatgpt) for current steps.
 
-Client menus and availability depend on the client and workspace policy. Use its current official connection instructions alongside the co-worker's Integration panel.
+## Check, then revoke
+
+Start with a question that changes nothing, such as the current status. Confirm that the answer is about the right co-worker.
+
+- Turn off **Allow external AI tools** to end every external connection. Chat and the desktop controls keep working.
+- **Reconnect MCP** creates a new code and ends earlier connections.
+
+## Set the owner token
+
+The runtime needs its own owner token before it allows external access. This applies to every co-worker on that runtime.
+
+1. Set a private value for `MN_API_TOKEN` in the runtime's settings.
+2. Restart its API. Running work continues.
+
+   ```bash
+   mn runtime restart-sidecars --api
+   ```
+
+3. Give OtterDesk the same token in the runtime's `api.token` file or in `OTTERDESK_MIRROR_NEURON_API_TOKEN`.
+4. Select **Try again**.
+
+The owner token isn't the connection code. Never enter it in Chat or in an external tool.

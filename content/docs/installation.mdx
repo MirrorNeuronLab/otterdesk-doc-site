@@ -1,36 +1,62 @@
 ---
 title: Install OtterDesk
-description: Install on macOS, Windows, or Ubuntu Linux and set up local execution or client mode.
+description: Install on macOS, Windows, or Ubuntu Linux, and choose which computer runs your co-workers.
 ---
 
-Choose the package for your operating system and processor on the [OtterDesk download page](https://otterdesk.app/download).
+Download the package for your computer from the [OtterDesk download page](https://otterdesk.app/download).
 
 | Platform | Package |
 | --- | --- |
-| macOS | Choose the package for your Mac from the available downloads. |
-| Windows | Extract the x64 or ARM64 ZIP and open OtterDesk. Windows uses client mode and needs Ubuntu on WSL 2. |
-| Ubuntu Linux | Use the x64 (amd64) or ARM64 Debian package or ZIP. |
+| macOS | DMG, PKG, or ZIP for your Mac. |
+| Windows 11 | EXE installer or ZIP for x64 or ARM64. If you download the ZIP, extract it before you open OtterDesk. |
+| Ubuntu Linux 22.04 or later | Debian package or ZIP for x64 (amd64) or ARM64. |
 
-Allow network access for setup downloads and enough disk space for models and results. A computer that runs co-worker work needs Docker and must meet the selected co-worker's hardware requirements.
-
-## Windows setup
-
-1. In PowerShell as administrator, run `wsl --install -d Ubuntu` if you need to install WSL and Ubuntu. Restart Windows if prompted.
-2. Open Ubuntu once and finish creating its Linux user. Run `wsl --list --verbose` in PowerShell and check that Ubuntu shows version **2**. If it shows version 1, run `wsl --set-version Ubuntu 2` with the distribution name from the list.
-3. Open OtterDesk and let it set up client mode. Use the app's connection control to [connect a computer that will run the work](/docs/connect-computers).
-
-For WSL installation or conversion steps, see [Install WSL on Windows](https://learn.microsoft.com/en-us/windows/wsl/install).
+Allow network access for setup downloads, and leave disk space for models and results.
 
 ## Choose where work runs
 
-On macOS and Linux, OtterDesk sets up local execution when it verifies more than 8 GiB of graphics memory, including reported shared memory. At 8 GiB or less, or when the app cannot verify enough memory, choose **Yes (client only)** to open OtterDesk in client mode or **Exit** to close setup. Windows always uses client mode.
+Your co-workers run on this computer or on another computer that you connect.
 
-In **client mode**, the main window opens during setup. You can browse the catalog once the local API is ready. Connect a compatible execution computer before hiring or starting work.
+| Mode | What happens | When it applies |
+| --- | --- | --- |
+| **Local** | This computer runs the MirrorNeuron runtime and your co-workers. | The computer has more than 8 GB of graphics memory, including shared memory. |
+| **Client mode** | You supervise from this computer. Co-workers run on a computer that you connect. | The computer has 8 GB or less, OtterDesk can't verify the amount, or you choose it on Windows. |
 
-For **local execution**, the **Preparing OtterDesk…** window checks MirrorNeuron and Docker before opening the main window. Start Docker when prompted. If setup fails, choose **Open install console**, resolve the reported issue, and select **Try again**.
+A small computer makes a good client. You can browse the catalog in client mode, then [connect a computer](/docs/connect-computers) when you are ready to hire.
 
-## Check model readiness
+## Set up macOS or Linux
 
-Open **Core status** in the bottom bar after the main window opens. **Default model** shows the runtime's model readiness. **Convo model** shows readiness for desktop Chat and setup guidance. The conversation model prepares in the background on the computer running OtterDesk. Its download is about 1.67 GB plus the inference engine. See [Runtime and models](/docs/runtime-and-models).
+1. Install and open OtterDesk.
+2. If OtterDesk offers client mode, choose **Yes (client only)** to continue or **Exit** to close setup.
+3. For local mode, keep the **Preparing OtterDesk…** window open. It downloads and checks the runtime, and sets up a container engine if one is needed. The first setup can take a while.
 
-Free co-workers do not require Google sign-in. Continue with [Quick start](/docs/quickstart) or see [Account and credits](/docs/account-and-credits).
+The runtime works with Podman or Docker. If your computer already uses Docker for the runtime, start Docker before you open OtterDesk.
+
+On macOS, allow **Local Network** access when asked if you plan to connect other computers.
+
+## Set up Windows
+
+You can run co-workers on your Windows PC, or use the PC as a client for another computer. The same package supports both.
+
+1. Install and open OtterDesk.
+2. On a PC with more than 8 GB of graphics memory, OtterDesk asks **Where do you want to run co-workers?** Choose **This PC** or **Client only**. Other PCs are offered client mode.
+
+### Run co-workers on this PC
+
+Choose **This PC**. Setup turns on WSL 2, installs Podman, and sets up the runtime, so you don't have to prepare WSL or Ubuntu yourself. Approve the Windows administrator request. If you see **Restart this PC to finish setup**, restart and open OtterDesk again.
+
+A Windows PC that runs its own co-workers can't share its runtime with your other computers.
+
+### Use this PC as a client
+
+Choose **Client only**, or **Yes (client only)** if OtterDesk offers only client mode. Setup installs a small client and changes neither WSL nor Podman. Then [connect a computer](/docs/connect-computers) to run your co-workers.
+
+## If setup stops
+
+Choose **Open install console** to read the reported issue. Fix it, then select **Try again**. In client mode, the main window shows setup and connection guidance. See [Troubleshooting](/docs/troubleshooting#startup-says-couldnt-get-ready).
+
+## Check that OtterDesk is ready
+
+Select the status at the bottom right to open **Core status**. It lists the runtime, the **Default model** for co-worker work, and the **Convo model** for Chat. Both models download in the background, and you can use the app while they do. The Chat model is about 1.1 GB. See [Runtime and models](/docs/runtime-and-models).
+
+Continue with [Quick start](/docs/quickstart).

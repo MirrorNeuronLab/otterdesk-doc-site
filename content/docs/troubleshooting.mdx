@@ -5,19 +5,29 @@ description: Resolve startup, client connection, Chat, run, schedule, backup, an
 
 Start with the exact message shown by OtterDesk. Use the relevant check below before retrying.
 
-## Startup says “Couldn't get ready”
+## Startup says “Couldn't get ready” [#startup-says-couldnt-get-ready]
 
-For local execution, choose **Open install console**. Confirm network access for setup. Install or start Docker if prompted, resolve the reported issue, then select **Try again**.
+Choose **Open install console** and read the last message. Check your network and disk space. If your runtime uses Docker, start Docker. Then select **Try again**.
 
-On Windows, open Ubuntu to finish initialization and run `wsl --list --verbose` in PowerShell to verify Ubuntu uses WSL 2. Then retry client setup in OtterDesk. See [Install OtterDesk](/docs/installation#windows-setup).
+On Windows, approve the administrator request, and restart if you see **Restart this PC to finish setup**. If OtterDesk can't start the Podman machine, restart the PC and open OtterDesk again. See [Set up Windows](/docs/installation#set-up-windows).
+
+## The runtime needs review
+
+Open **Settings → Resources**. Use the button that's offered: **Set up runtime**, **Start runtime**, or **Repair runtime**. If it fails again, select **Open logs folder** and look at the most recent entries.
 
 ## Another computer will not connect
 
-Confirm that the execution computer is reachable and its runtime is running. Use the host, port, and current runtime control token from `mn runtime start`. If a network change exposes a runtime identity error, repair the original runtime configuration before retrying. See [Connect another computer](/docs/connect-computers).
+Confirm that the other computer is on and its runtime is running. Copy its current hostname, port, and token again from **Settings → Resources** or `mn runtime start`. On macOS, allow OtterDesk in **System Settings → Privacy & Security → Local Network**. A Windows PC can't share its own runtime. If a network change exposes a runtime identity error, repair the original runtime configuration before retrying. See [Connect another computer](/docs/connect-computers).
 
 ## A co-worker cannot be hired
 
 In **Client mode**, confirm an execution computer appears in the header and **Settings → Resources**. The catalog can be browsed before that connection is ready. Check the role's **Requirements** and the reported error for the CPU, GPU, memory, or platform the execution computer needs.
+
+## The catalog is empty or won't load
+
+Select **Refresh co-workers** and clear any search. If you see **Couldn't load the co-worker catalog**, check the runtime in **Settings → Resources**, then select **Try again**.
+
+If a co-worker you created is missing, confirm that the chat reported it as finished, then refresh. See [Create a co-worker](/docs/create-a-co-worker).
 
 ## Setup does not start work
 
@@ -25,7 +35,11 @@ Look for the current question above the Chat message field. Use **Show request**
 
 ## A start is waiting for resources
 
-Open **Quick view** and read the destination, blocker, and queue position. Paused runs and cleanup can still reserve resources. Use **Cancel queued start** or **Schedule a time** if your plans change. See [Resources](/docs/resources).
+The run starts by itself when the computer is free. Open **Quick view** to see what it's waiting for. A paused run can still hold resources. Use **Cancel queued start** or **Schedule a time** if your plans change. See [When a run is waiting](/docs/run-and-pause#when-a-run-is-waiting).
+
+## A run says “Couldn't start” [#a-run-says-couldnt-start]
+
+Read the message for what's missing, such as free GPU memory. Stop other GPU work or unload unused models on that computer, then select **Try again**.
 
 ## Chat is preparing, unavailable, or has limited context
 
@@ -49,6 +63,10 @@ Open **View details → Shifts**. Check whether the schedule is enabled, its nex
 
 Check **Status** for service readiness. During reconnects and phase changes, an open Dashboard can keep its previous page while it checks for the live page. If an error appears after the wait, choose **Try again** to check access again. The co-worker can continue running. For a remote Dashboard, check that both sides have compatible runtime components.
 
+## Slack or an external AI tool stopped working
+
+For Slack, keep OtterDesk open and the computer awake, then check the state in **Integration**. For an external AI tool, check that **Allow external AI tools** is on. If you reconnected, use the new connection code. See [Slack](/docs/integrations) and [External AI tools](/docs/external-ai).
+
 ## Backup or restore is unavailable
 
 Check that the co-worker has a saved runtime job, pause active work, and confirm disk space. The destination needs compatible runtime, Python, Docker, Model Runner, platform, and hardware. If the error mentions `mn.backup.v3`, update the matching runtime components. See [Backup and restore](/docs/backup-and-restore).
@@ -67,4 +85,4 @@ From a source checkout, launch with `npm start -- --reset`. For the installed ma
 
 ## Get help
 
-Use **Help** in the sidebar to open this guide. For a support report, record the app and runtime versions, operating system, co-worker name, action, status, and exact error. Review screenshots or log excerpts and remove private data before sharing.
+Select **Help** in the sidebar to ask a question in the app. For a support report, record the app version from the bottom right of the window, your operating system, co-worker name, action, status, and exact error. Review screenshots or log excerpts and remove private data before sharing.

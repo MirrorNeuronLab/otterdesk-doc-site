@@ -7,16 +7,16 @@ MirrorNeuron runs co-worker work and owns run, schedule, and resource state. Ott
 
 ## Check runtime readiness
 
-Open **Core status** in the bottom bar for runtime and model readiness. Use **Settings → Resources** to inspect available computers and their capacity.
+Select the status at the bottom right to open **Core status**. Use **Settings → Resources** to [set up, start, or repair the runtime](/docs/resources#check-the-runtime).
 
-During local setup, OtterDesk downloads the hosted MirrorNeuron installer and uses it for checks and setup. If it reports **Couldn't get ready**, choose **Open install console**, resolve the reported issue, then select **Try again**. In client mode, check for setup or connection guidance in the main window. On Windows, client setup runs inside Ubuntu on WSL 2.
+OtterDesk installs and updates the runtime for you. The runtime uses Podman or Docker as its container engine, and setup can install Podman when none is ready. If setup reports **Couldn't get ready**, choose **Open install console**, resolve the reported issue, then select **Try again**. In client mode, the main window shows setup and connection guidance. On Windows, a local runtime runs in Podman's WSL 2 machine, and a client needs neither.
 
 ## Check the model you need
 
 | Readiness label | What it means |
 | --- | --- |
 | **Default model** | MirrorNeuron's default model for work or knowledge retrieval that uses it. The runtime selects a compatible default and installs it in the background when its catalog calls for one. Some blueprints prepare their own models during a run. |
-| **Convo model** | The separate CPU-only desktop model for Chat, setup guidance, and **Test conversation**. The app prepares and reuses the roughly 1.67 GB model and its inference engine locally. |
+| **Convo model** | The separate model on this computer for Chat, setup guidance, and Help answers. It's about 1.1 GB, downloads once, and uses your graphics processor when it can. |
 
 The desktop model writes ordinary Chat replies. When a co-worker provides verified work context, Chat can read it through the runtime, which may use its own model to retrieve evidence. The two readiness indicators can differ. In client mode, manage the runtime default on the execution computer.
 

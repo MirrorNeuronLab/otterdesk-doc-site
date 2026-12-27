@@ -3,9 +3,9 @@ title: Back up and restore a co-worker
 description: Save a private ZIP, restore it on compatible hardware, or bring back an archived co-worker.
 ---
 
-Use **Settings → General → Backup and restore** to transfer a saved runtime co-worker. Use **Settings → Archived** to restore an archived co-worker on the same installation.
+Use **Settings → General → Privacy and data → Backup and restore** to transfer a saved runtime co-worker. Use **Settings → Archived** to restore an archived co-worker on the same installation.
 
-<AppScreenshot src="/images/app/backup-and-restore.png" alt="The expanded Backup and restore section with a co-worker selector, Save backup ZIP, and Restore and start from ZIP." caption="Backup controls are disclosed in General. Restoring from ZIP creates and starts an independent co-worker." />
+<AppScreenshot src="/images/app/backup-and-restore.png" alt="The expanded Backup and restore section with a co-worker selector, Save backup ZIP, and Restore and start from ZIP." caption="Backup and restore opens under Privacy and data. Restoring from ZIP creates and starts an independent co-worker." />
 
 ## Save a backup ZIP
 
@@ -15,13 +15,13 @@ Use **Settings → General → Backup and restore** to transfer a saved runtime 
 4. Choose **Save backup ZIP** and select its destination in the native save dialog.
 5. Wait for completion. Large dependencies can take several minutes.
 
-The ZIP includes runtime local data, configuration, model payloads, Python dependencies, and Docker images. Keep it private. Keep desktop records and external source folders in your usual backups.
+The ZIP includes runtime local data, configuration, models, Python dependencies, and container images. Keep it private. Keep desktop records and external source folders in your usual backups.
 
 ## Restore on a compatible computer
 
 The destination already needs compatible MirrorNeuron, Python, Docker, and Docker Model Runner installations. It must also meet the co-worker's hardware and platform requirements. Check those requirements before selecting a ZIP.
 
-1. Open **Settings → General → Backup and restore** on the destination.
+1. Open **Backup and restore** in **Settings → General** on the destination.
 2. Choose **Restore and start from ZIP**.
 3. Select the private backup file.
 4. Let the runtime check compatibility, restore the data, and attempt the initial start.
@@ -31,8 +31,20 @@ The destination already needs compatible MirrorNeuron, Python, Docker, and Docke
 
 This workflow needs the runtime's backup upgrade (`mn.backup.v3`). An older-runtime error is an update requirement.
 
+## Use the command line
+
+The runtime's `mn` command does the same work:
+
+```bash
+mn job backup <job-id> --output job-backup.zip
+```
+
+```bash
+mn job restore --input job-backup.zip --start
+```
+
 ## Restore an archived co-worker on this installation
 
 Use **Settings → Archived → Restore**. This returns the existing co-worker and its retained history to My Team. Work remains stopped and schedules paused. If the same blueprint already has a current hire, archive that hire first.
 
-See [Retire and delete](/docs/retire-and-delete) for retention and deletion boundaries.
+See [Archive and delete](/docs/retire-and-delete) for retention and deletion boundaries.

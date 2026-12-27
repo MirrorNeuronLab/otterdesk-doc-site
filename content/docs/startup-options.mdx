@@ -3,30 +3,35 @@ title: Advanced startup options
 description: Launch with a custom blueprint catalog or test a different desktop conversation model.
 ---
 
-Quit OtterDesk before launching it with a startup option. From a source checkout, pass arguments after `npm start --`. You can pass catalog options to the installed executable too.
+Quit OtterDesk before launching it with a startup option. These options are for custom catalogs and testing. Most people don't need them.
 
-## Use a custom blueprint catalog
+## Choose a catalog
 
-| Active catalog source | Startup option |
+An installed app uses the hosted OtterDesk catalog. You don't need an option for normal use, or to see [co-workers you create](/docs/create-a-co-worker).
+
+| Startup option | Catalog |
 | --- | --- |
-| GitHub | `--blueprint-repo <git-url>` changes the Git repository. |
-| Local | `--blueprint-folder <path>` points to a folder containing `index.json`. |
+| `--blueprint-source github` | The OtterDesk catalog on GitHub. You need access to the repository. |
+| `--blueprint-repo <git-url>` | Your own Git repository. |
+| `--blueprint-folder <path>` | A folder on this computer that contains `index.json`. |
 
-The options change the location for the active source. Installed builds use GitHub mode by default. For local catalog development, select local mode with `MN_BLUEPRINT_SOURCE=local`. Git catalogs need Git on the computer that reads them.
+If you pass both a folder and a repository to an installed app, it uses the repository. Git catalogs need Git on the computer that reads them.
 
-For a source checkout, run the command with your local catalog path.
-
-```bash
-MN_BLUEPRINT_SOURCE=local npm start -- --blueprint-folder "/path/to/my blueprints"
-```
-
-For the installed macOS app, pass the Git repository to OtterDesk.
+For the installed macOS app:
 
 ```bash
-open -a /Applications/otterdesk.app --args --blueprint-repo https://github.com/example/blueprints
+open -a /Applications/OtterDesk.app --args --blueprint-folder "/path/to/my blueprints"
 ```
 
-Both options also accept `--option=value`. OtterDesk reloads the catalog through MirrorNeuron and applies the selected location to shared runtime configuration. In client mode, the execution computer's catalog governs hiring and validation.
+On Windows, pass the same options to `otterdesk.exe`. From a source checkout:
+
+```bash
+npm start -- --blueprint-folder "/path/to/my blueprints"
+```
+
+Every option also accepts `--option=value`. OtterDesk applies the choice to the shared runtime settings, so the `mn` command uses the same catalog. In client mode, the computer that runs the work decides which roles you can hire.
+
+Use only catalogs you trust. A co-worker runs with the access that its blueprint declares.
 
 ## Test a different conversation model
 
@@ -50,6 +55,6 @@ Here is a model file you can adapt with your provider’s URL and model ID.
 }
 ```
 
-The override applies for the session to Chat, setup guidance, schedule and instruction drafts, and **Test conversation**. The provider receives prompts and the context included with them. Blueprint work and runtime knowledge retrieval keep their own model settings. This override requires a regular app session with mock data mode disabled.
+The override applies for the session to Chat, setup guidance, and schedule and instruction drafts. The provider receives prompts and the context included with them. Blueprint work and runtime knowledge retrieval keep their own model settings. This override requires a regular app session with mock data mode disabled.
 
 For an explicit desktop reset, see [Troubleshooting](/docs/troubleshooting#old-desktop-data-is-unsupported).
