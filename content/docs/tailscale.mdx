@@ -1,0 +1,63 @@
+---
+title: Connect from anywhere
+description: Use Tailscale to reach your co-workers from OtterDesk for iOS when you're away from your local network.
+---
+
+[Tailscale](https://tailscale.com) lets OtterDesk for iOS reach this computer over the internet, not only on the local network. It's optional, and it's off until you turn it on in both apps.
+
+On Windows, it's the only way to connect OtterDesk for iOS, because Windows doesn't share the runtime on the local network.
+
+This setting isn't available in **Client mode**. Turn it on where your co-workers run.
+
+## Set up Tailscale
+
+1. On this computer, open **Settings → Resources → Computers** and choose **Get Tailscale**. You can also download it from [tailscale.com/download](https://tailscale.com/download). Install it and sign in.
+2. On your iPhone or iPad, install Tailscale from the App Store. Sign in with the same account and the same sign-in method, and connect it.
+3. Check that each device appears in the other's Tailscale device list.
+
+## Turn on access
+
+1. In **Settings → Resources → Computers**, choose **Check again** if OtterDesk still says that Tailscale isn't installed or connected.
+2. Turn on **Access from anywhere with Tailscale**. The Tailscale address and port appear below it.
+
+<AppScreenshot src="/images/app/tailscale.png" alt="Settings Resources with Access from anywhere with Tailscale turned on, and the Tailscale address and port below it." caption="Turn on access, then connect with the address, port, and token shown here." />
+
+## Connect your iPhone or iPad
+
+1. Choose **Show connection QR code** and keep **Anywhere** selected.
+2. In OtterDesk for iOS, tap **Scan QR code** and scan the code.
+3. When the app asks to turn on Tailscale, tap **Turn on and connect**.
+
+To connect without the camera, tap **Connect manually** in the iOS app. Enter the Tailscale address, the Tailscale port, and the connection token shown on this computer.
+
+The same connection works at home and away.
+
+## Keep this computer reachable
+
+- Keep the computer on and awake, with the runtime running and Tailscale connected.
+- Access stays on when OtterDesk is closed, until you turn it off.
+- On Windows, stay signed in, because Tailscale disconnects when you sign out. After a restart, sign in and open OtterDesk, which starts the runtime again.
+- Tailscale asks each device to sign in again after a while, 180 days by default. You can [turn off key expiry](https://tailscale.com/kb/1028/key-expiry) for a computer you trust.
+
+## Who can connect
+
+Devices that your Tailscale network allows can reach the runtime's port, and they still need the connection token. OtterDesk doesn't use Tailscale Funnel, so the port isn't public.
+
+**Treat the QR code like a password.** It contains the connection token, so share it only with devices you trust.
+
+## Turn off access
+
+Turn off **Access from anywhere with Tailscale** on this computer. Tailscale stays installed and connected, but it no longer forwards the runtime's port. To stop the iOS app from using Tailscale, turn off **Connect with Tailscale** in its Settings.
+
+## If it doesn't work
+
+| What you see | What to do |
+| --- | --- |
+| Tailscale isn't installed on this computer. | Install it, then choose **Check again**. |
+| Sign in to Tailscale on this computer. | Open Tailscale and sign in. |
+| Tailscale isn't connected. | Open Tailscale and connect. |
+| This computer is waiting for approval in your Tailscale network. | Ask the network's admin to approve it in Tailscale's admin console. |
+| Tailscale already shares something else on the runtime's port. | Run `tailscale serve status` to see what uses the port. Remove it, then choose **Check again**. |
+| Tailscale didn't allow this change. | On Linux, run `sudo tailscale set --operator=$USER` once, then try again. |
+| The iOS app can't reach the computer. | Check that Tailscale is connected on both devices with the same account, and that access is on. |
+| The iOS app says the runtime rejected the credential. | Scan the QR code again, or copy the connection token again. |

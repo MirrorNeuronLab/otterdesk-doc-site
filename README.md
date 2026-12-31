@@ -54,6 +54,7 @@ Use the sibling `otterdesk-desktop-app` checkout for desktop behavior. Review it
 | Performance and collaboration | `features/workers/performance/`, `features/collaboration/`, corresponding E2E tests |
 | Settings, privacy, backups | `features/system/components/settings/`, `test/e2e/usage-settings.spec.ts`, `job-backups.spec.ts` |
 | Client mode and computer connections | `src/main/services/mirror-neuron-runtime/`, `test/e2e/client-mode.spec.ts`, `test/e2e/node-connection.spec.ts` |
+| Access through Tailscale | `docs/user-guide.md` (Connect from anywhere with Tailscale), `features/system/components/remote-access-setting.tsx`, `test/e2e/connection-details.spec.ts` |
 | Workflow progress and automatic input | `test/e2e/processing-speed.spec.ts`, `test/e2e/automatic-response.spec.ts` |
 | Runtime/models, account, credentials | Main-process services, repositories, and the desktop specification |
 
@@ -83,7 +84,7 @@ The capture script uses Playwright/Electron already declared by the desktop app.
 - `OTTERDESK_MOCK_DATA=1` and the desktop E2E guard for external fetches.
 - Sample catalog descriptions, a deterministic setup answer, and sample performance history.
 
-It captures catalog, Help, Create a co-worker, guided setup, Chat, Configure, Status (list and graph), Shifts, My Team, General, Backup and restore, and Resources. It hides the Developer settings section, which released apps don't have. Screenshots show the app’s native controls. Captions explicitly identify demonstration data. `public/images/app/capture.json` records the desktop commit/version, platform, window size, and capture time. Check the desktop working tree too: a commit hash alone does not describe uncommitted source changes.
+It captures catalog, Help, Create a co-worker, guided setup, Chat, Configure, Status (list and graph), Shifts, My Team, General, Backup and restore, Resources, and Tailscale access. It hides the Developer settings section, which released apps don't have. Screenshots show the app’s native controls. Captions explicitly identify demonstration data. `public/images/app/capture.json` records the desktop commit/version, platform, window size, and capture time. Check the desktop working tree too: a commit hash alone does not describe uncommitted source changes.
 
 Inspect every regenerated image. Confirm useful controls are visible, no loading placeholders obscure the instruction, no private information appears, and the guide's text still matches. If a control has moved, the script saves `otterdesk-docs-failure.png` in the system's temporary folder and prints the app's last errors. The script cleans up its temporary profile and never modifies the desktop source or personal app data. Build outputs and dependency folders remain ignored.
 

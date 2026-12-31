@@ -27,6 +27,7 @@
     "integrations",
     "external-ai",
     "connect-computers",
+    "tailscale",
     "---Manage your desktop---",
     "settings",
     "resources",

@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-12-27T11:05:16.398Z",
-  "desktopCommit": "e6093aa26cea9475fedfbe719f17856c4f179f37",
-  "desktopDirty": true,
-  "desktopVersion": "0.0.1",
+  "capturedAt": "2026-12-31T12:57:39.003Z",
+  "desktopCommit": "295cf7229bd8134723aa39e19fb16e800a577ed2",
+  "desktopDirty": false,
+  "desktopVersion": "1.0.0",
   "platform": "darwin",
   "window": {
     "width": 1440,

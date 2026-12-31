@@ -178,6 +178,11 @@ async function main() {
     await page.getByRole('tab', { name: 'Resources', exact: true }).click();
     await expect(page.getByText('CPU capacity', { exact: true })).toBeVisible();
     await shot('resources');
+    await page.getByRole('switch', { name: 'Access from anywhere with Tailscale', exact: true }).click();
+    const tailscaleAddress = page.getByText('Tailscale address', { exact: true });
+    await expect(tailscaleAddress).toBeVisible();
+    await tailscaleAddress.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+    await shot('tailscale');
     let commit = 'unavailable';
     let dirty = null;
     try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: appRoot, encoding: 'utf8' }).trim(); dirty = Boolean(execFileSync('git', ['status', '--porcelain'], { cwd: appRoot, encoding: 'utf8' }).trim()); } catch { /* Source archives need no Git. */ }
